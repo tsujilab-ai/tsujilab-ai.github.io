@@ -1,13 +1,22 @@
 # つじラボ (Tsuji Lab)
 
-> つじラボは辻大夢（Taimu Tsuji）の個人事業。人と AI の共同開発と、企業の AI 導入を扱う。ここには実績の一次情報（数字・測り方・出典）を置く。
-> Tsuji Lab is the sole proprietorship of Taimu Tsuji, focused on human–AI co-development and applied AI adoption. This site hosts primary data (figures, methods, sources) for our work.
+> つじラボは、辻大夢（Taimu Tsuji）の個人事業です。お手伝いできることは 3 つあります。(1) AI エージェントとの協働を仕組みにして、アプリや業務ツールを品質を保ったまま速く作ること（開発チームへの仕組みづくりも含みます）。(2) 事業会社で培ってきた BPR（業務プロセスの見直し）の経験と AI の知見を合わせて、業務の流れを組み直すこと。(3) 人と AI の役割分担・確かめる基準・決めたことや失敗の記録を仕組みにして、組織の生産性を上げ続けられるようにすること。代表事例については、非公開の開発記録から集計した数字と、その測り方・出典を公開しています。
+> Tsuji Lab is the sole proprietorship of Taimu Tsuji. It (1) builds apps and business tools quickly, without giving up quality, by turning collaboration with AI agents into a repeatable system; (2) redesigns workflows by combining business process re-engineering (BPR) experience from operating companies with hands-on AI know-how; and (3) helps organisations keep raising productivity through clear human–AI roles, checks on AI output and records of decisions and failures. For its flagship case it publishes aggregate figures and measurement methods based on private project records.
 
 ## Reports
 
-- [1 人と AI で 10 か月：MBA-GAME の開発実績を数字で見る](https://tsujilab.ai/reports/mba-game-ai-codev/): 1 人と AI（Claude Code・Codex）で本番コード約 11 万行・テスト 10,892 件・PR 1,187 本。COCOMO II 標準見積 約 400 人月に対し人の工数は推定 1.3〜3.0 人月。日本語本文＋英語要約。
+- [1 人と AI で 3〜4 か月：MBA-GAME の開発実績を数字で見る](https://tsujilab.ai/reports/mba-game-ai-codev/): 辻大夢 1 人と 3 つの AI（Claude Code・Codex・Gemini）が、2026 年 9 月 1 日〜12 月 19 日に経営学習ゲーム MBA-GAME の開発を進めた記録です。8 月 30 日と 12 月 19 日の main を比べると、本番コードは約 3 万行から約 11.4 万行（約 8.4 万行の増加）、テストの記述（it・test の数）は 1,120 件から 11,310 件、確認用のスクリプトは 11 本から 204 本、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。期間中にマージした PR は 1,196 本です。人がかけた時間は記録がなく、2 通りの見積もりで約 140 時間と約 440 時間です。使った技術（TypeScript・Lit・Capacitor・WebSocket の決定論的な同期・CDP による実機の確認）、Gemini の動画から社員の動きを作った流れ、組織に取り入れるときのポイントも載せています。日本語の本文＋英語の要約＋FAQ。
+- [MBA-GAME の使った技術](https://tsujilab.ai/reports/mba-game-ai-codev/#tech)
+- [MBA-GAME の測り方と出典](https://tsujilab.ai/reports/mba-game-ai-codev/#sources)
+- [MBA-GAME の英語要約](https://tsujilab.ai/reports/mba-game-ai-codev/#english)
+
+## Services
+
+- [つじラボができること](https://tsujilab.ai/#services): AI エージェントと速く確かに作る／AI の知見を生かした BPR／生産性を上げ、続く形にする。
+- [組織に取り入れるときのポイント](https://tsujilab.ai/reports/mba-game-ai-codev/#adopt)
 
 ## Contact
 
 - support@tsujilab.ai
+- [辻大夢の LinkedIn プロフィール](https://www.linkedin.com/in/taimu-tsuji-841902393/)
 - https://github.com/tsujilab-ai
