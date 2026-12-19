@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1 人と AI で 10 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る｜つじラボ</title>
-<meta name="description" content="1 人の開発者と AI（Claude Code・Codex）で、10 か月に本番コード約 11 万行・テスト 10,892 件・PR 1,187 本の経営学習ゲームを作った実績を、git 履歴と AI の記録から集計した。従来の見積（COCOMO II）では約 400 人月の規模に対し、人の工数は推定 1.3〜3.0 人月。">
+<title>1 人と AI で 3〜4 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る｜つじラボ</title>
+<meta name="description" content="1 人の開発者と 3 つの AI（Claude Code・Codex・Gemini）で、2026 年 9 月から 12 月までの約 3〜4 か月に、スマホで遊べる経営学習ゲーム MBA-GAME の本番コードを約 3 万行から約 11.4 万行に増やし、PR 1,196 本をマージしました。テストの記述は 11,310 件に増え、通信対戦と Android アプリも加わりました。人がかけた時間は、2 通りの見積もりで約 140 時間と約 440 時間です。">
 <link rel="canonical" href="https://tsujilab.ai/reports/mba-game-ai-codev/">
-<link rel="alternate" hreflang="ja" href="https://tsujilab.ai/reports/mba-game-ai-codev/">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+<meta name="theme-color" content="#e86f22">
+<meta name="author" content="辻大夢（Taimu Tsuji）">
 <meta property="og:type" content="article">
-<meta property="og:title" content="1 人と AI で 10 か月：MBA-GAME の開発実績を数字で見る">
-<meta property="og:description" content="本番コード約 11 万行・テスト 10,892 件・PR 1,187 本。従来見積 約 400 人月に対し、人の工数は推定 1.3〜3.0 人月。">
+<meta property="og:site_name" content="つじラボ / Tsuji Lab">
+<meta property="og:title" content="1 人と AI で 3〜4 か月：MBA-GAME の開発実績を数字で見る">
+<meta property="og:description" content="1 人と 3 つの AI（Claude Code・Codex・Gemini）で、本番コード +8.4 万行・PR 1,196 本・テストの記述 11,310 件。使った技術から、組織に取り入れるときのポイントまでまとめました。">
 <meta property="og:url" content="https://tsujilab.ai/reports/mba-game-ai-codev/">
+<meta property="og:image" content="https://tsujilab.ai/reports/mba-game-ai-codev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,6 +34,7 @@
       "name": "つじラボ",
       "alternateName": "Tsuji Lab",
       "url": "https://tsujilab.ai/",
+      "logo": "https://tsujilab.ai/assets/brand/logo-square-white.png",
       "email": "support@tsujilab.ai",
       "founder": { "@id": "https://tsujilab.ai/#taimu" },
       "sameAs": ["https://github.com/tsujilab-ai"]
@@ -34,39 +47,39 @@
       "jobTitle": "Founder, Tsuji Lab",
       "worksFor": { "@id": "https://tsujilab.ai/#org" },
       "url": "https://tsujilab.ai/",
-      "sameAs": ["https://github.com/TTMK7777"]
+      "knowsAbout": ["AI-assisted software development", "Multi-agent development workflows", "Claude Code", "Codex", "Gemini", "Applied AI adoption", "Business process reengineering", "Business management"],
+      "sameAs": ["https://www.linkedin.com/in/taimu-tsuji-841902393/", "https://github.com/TTMK7777"]
     },
     {
       "@type": "Article",
       "@id": "https://tsujilab.ai/reports/mba-game-ai-codev/#article",
-      "headline": "1 人と AI で 10 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る",
+      "headline": "1 人と AI で 3〜4 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る",
+      "abstract": "1 人の開発者と 3 つの AI（Claude Code・Codex・Gemini）で、2026 年 9 月から 12 月までの約 3〜4 か月に、経営学習ゲーム MBA-GAME の本番コードを約 3 万行から約 11.4 万行に増やし、PR 1,196 本をマージしました。2026 年 8 月 30 日と 12 月 19 日の main を比べると、テストの記述（it・test の数）は 1,120 件から 11,310 件に、確認用のスクリプトは 11 本から 204 本に増えました。開発に関わった人間は 1 人で、かけた時間は 2 通りの見積もりで約 140 時間と約 440 時間です。",
+      "isPartOf": { "@id": "https://tsujilab.ai/#site" },
       "inLanguage": ["ja", "en"],
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
+      "temporalCoverage": "2026-09-01/2026-12-19",
+      "image": "https://tsujilab.ai/reports/mba-game-ai-codev/og.png",
       "author": { "@id": "https://tsujilab.ai/#taimu" },
       "publisher": { "@id": "https://tsujilab.ai/#org" },
       "mainEntityOfPage": "https://tsujilab.ai/reports/mba-game-ai-codev/",
-      "about": ["AI-assisted software development", "Claude Code", "Codex", "software effort estimation", "COCOMO II"],
-      "citation": "https://student.cs.uwaterloo.ca/~cs430/CII_modelman2000.0.pdf"
+      "about": [{ "@type": "VideoGame", "name": "MBA-GAME", "description": "経営シミュレーションと中小企業診断士試験の勉強をひとつにした、スマホで遊べるゲームです。ひとりで遊ぶモードはオフラインで楽しめ、Android アプリと 2 人の通信対戦もあります。", "gamePlatform": ["Web browser", "Android"], "author": { "@id": "https://tsujilab.ai/#taimu" } }, "AI-assisted software development", "Claude Code", "Codex", "Gemini", "multi-agent development", "game development", "developer productivity"],
+      "keywords": "Claude Code, Codex, Gemini, TypeScript, Lit, Vite, Vitest, Capacitor, PWA, WebSocket, Cloudflare Workers, Chrome DevTools Protocol, AI 共同開発, 生成 AI アニメーション"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://tsujilab.ai/reports/mba-game-ai-codev/#faq",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "人と AI の共同開発は、従来の開発と比べてどれくらい効率的だったか",
-          "acceptedAnswer": { "@type": "Answer", "text": "同じ規模の本番コード約 87,000 行（コメント・空行を除く）を COCOMO II の標準値で見積もると約 400 人月・約 25 か月・平均 16 人。実際は人 1 人の推定 1.3〜3.0 人月で、工数で 130〜300 倍、生産性を 1,000〜2,000 行/人月と控えめに仮定しても 15 倍以上の差になる。" }
-        },
-        {
-          "@type": "Question",
-          "name": "人は何をして、AI は何をしたか",
-          "acceptedAnswer": { "@type": "Answer", "text": "人は何を作るかの決定（決定の記録 D-1〜D-160）、実機での試遊、優先順位づけを担った。コードの記述・テスト・検査・記録・レビューは Claude Code と Codex が担い、数字・判定・データは Claude Code、画面と見た目は Codex という分業にした。" }
-        },
-        {
-          "@type": "Question",
-          "name": "数字はどうやって測ったか",
-          "acceptedAnswer": { "@type": "Answer", "text": "git 履歴・GitHub の PR と Issue・AI ツールのローカル記録から集計した。人の作業時間は記録が無いため推定で、コミットの時刻のまとまり（上限 約 480 時間）と残っている会話記録（下限 約 200 時間）の 2 通りで幅を持たせた。" }
-        }
+        {"@type": "Question", "name": "MBA-GAME の開発で、1 人と AI は 3〜4 か月にどれくらい作ったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年 8 月 30 日と 12 月 19 日の main を比べると、MBA-GAME の本番コードは約 3 万行から約 11.4 万行に増えました（約 8.4 万行の増加）。テストの記述（it・test の数）は 1,120 件から 11,310 件に、確認用のスクリプトは 11 本から 204 本に、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。9 月 1 日〜12 月 19 日にマージした PR は 1,196 本です。"}},
+        {"@type": "Question", "name": "MBA-GAME の開発で、辻大夢と 3 つの AI はそれぞれ何を担当したのですか？", "acceptedAnswer": {"@type": "Answer", "text": "辻大夢は、何を作るかを決めること（決めたことの記録 D-1〜D-160）、優先順位づけ、AI に渡す決まりと確認の手順の設計、実機での試遊、素材の利用条件の判断を受け持ちました。Claude Code は経営の計算・判定・データと確認用のスクリプト、Codex は画面・絵・PR ごとの自動レビュー、Gemini は人物の動きの動画と BGM を担当しました。"}},
+        {"@type": "Question", "name": "MBA-GAME では、Gemini を何に使ったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "社員の動きと BGM に使いました。Gemini で人物が歩く・座る・飲むなどの動画を作り、Python と ffmpeg で作った専用の道具で、ゲームの部品（PNG の絵と JSON の座標）に作り直しています。歩きの動画は 1 周期を見つけて 12 コマを等間隔に切り出し、設備を使う動作は動いている区間を見つけて 1 秒 12 コマで切り出しました。こうして、社員 11 人の斜めの歩き 22 本、業界ごとの服装の歩き 24 本、設備を使う動作 6 種類ができました。BGM 5 曲も Gemini で作っています。"}},
+        {"@type": "Question", "name": "MBA-GAME は、どんな技術で作られているのですか？", "acceptedAnswer": {"@type": "Answer", "text": "TypeScript（strict）・Vite 8・Lit 3 で作っています。保存は LocalForage（IndexedDB）に、Zod によるデータの形の確認とチェックサムを組み合わせ、オフラインは Service Worker、Android は Capacitor 9 です。2 人対戦は WebSocket を使い、サーバーはゲームの計算をしません。2 台の端末が同じ乱数の種と手から 1 週間分を計算し、サーバーは週ごとに状態のハッシュを比べます。確認には Vitest（テストのファイル 1,073 本）と、Chrome DevTools Protocol で headless Chrome や Android 実機の WebView を操作するスクリプト（204 本のうち約 140 本）を使い、CI は GitHub Actions と CodeQL です。"}},
+        {"@type": "Question", "name": "MBA-GAME の開発で、人がかけた時間はどうやって見積もったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "作業時間の記録がなかったので、2 つの方法で見積もりました。会話の記録が残っている 22 日の平均（1 日約 1.8 時間）を、コミットのあった 79 日に当てはめると約 140 時間です。コミットの時刻を、間隔 2 時間以内なら 1 つの作業として 151 のまとまりに分け、それぞれに準備の 30 分を足すと約 440 時間になります。後者には、AI だけが動いていた時間も含まれています。"}},
+        {"@type": "Question", "name": "最初のコミットは 2026 年 2 月なのに、なぜ MBA-GAME の開発期間を「3〜4 か月」としているのですか？", "acceptedAnswer": {"@type": "Answer", "text": "8 月までは、経営ゲームの部分を少しずつ進めていた程度だったからです。PR とレビューの流れで本格的に作り始めた 9 月 1 日から 12 月 19 日までに、全コミットの約 9 割（1,346 件中 1,194 件）が入っていて、PR もすべてこの期間にあります。そのため、ここを本格的に作った期間としました。"}},
+        {"@type": "Question", "name": "MBA-GAME の開発は、従来の開発と比べて何倍速いのですか？", "acceptedAnswer": {"@type": "Answer", "text": "あえて 1 つの倍率は出していません。行数から工数を出す見積もりの式は、2000 年前後の業務システムをもとに作られています。AI が書くコードは行数が増えやすいので、倍率が実態より大きく出てしまいがちです。代わりに、作った量と人がかけた時間をそのまま載せて、読んだ方が自分のチームの記録と比べられるようにしました。"}},
+        {"@type": "Question", "name": "MBA-GAME では、AI が書いたコードの品質をどう確かめたのですか？", "acceptedAnswer": {"@type": "Answer", "text": "4 段階で確かめました。まず AI が、変更の種類ごとに決めた確認を回してから PR を出します（テストのコードは約 17.6 万行で、本番の約 11.4 万行より多いです）。次に、Chrome DevTools Protocol で実際のブラウザや Android 実機を操作するスクリプトが、画面の流れ・配色・お金の計算・オフラインでの動きを確かめます。CI では型・ビルド・テストを回し、Codex のレビューが終わって指摘が残っていないと main に取り込めないようにしました。最後に人が Pixel と Xperia の実機で遊んで確かめ、見つかった不具合は決まりと、同じ失敗に気づけるテストに書き足しました。"}},
+        {"@type": "Question", "name": "MBA-GAME の進め方を、自社の業務に取り入れることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。つじラボ（support@tsujilab.ai）では、この知見と、事業会社で培ってきた BPR の経験を合わせて、AI の導入・活用、業務の見直し、組織の生産性向上のご相談をお受けしています。"}}
       ]
     }
   ]
@@ -74,197 +87,400 @@
 </script>
 </head>
 <body>
-<header class="site"><a href="/">つじラボ / Tsuji Lab</a></header>
-<main>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/brand/logo-horizontal.png" alt="つじラボ Tsuji Lab" width="97" height="40"></a>
+<nav><a href="#what">作ったもの</a><a href="#method">進め方</a><a href="#tech">技術</a><a href="#faq">FAQ</a><a href="#english">English</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="kicker">REPORT · 2026-12-19</span>
+<h1>1 人と AI で 3〜4 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る</h1>
+<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-19 · <a href="#english">English summary</a></p>
+<section class="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">要約</h2>
+<ul>
+<li>つじラボの辻大夢は、3 つの AI（Claude Code・Codex・Gemini）と組んで、2026 年 9 月から 12 月までの約 3〜4 か月で、スマホで遊べる経営学習ゲーム「MBA-GAME」の本番コードを<strong>約 3 万行から約 11.4 万行</strong>まで増やしました。</li>
+<li>その間にマージした PR（変更を 1 つずつ取り込む単位）は <strong>1,196 本</strong>で、1 日あたり約 11 本です。テストの記述は約 1,100 件から <strong>11,310 件</strong>に、確認用のスクリプトは 11 本から 204 本に、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。</li>
+<li>開発に関わった人間は辻 1 人です。人は「何を作るか決める」「実際に遊んで確かめる」ことに集中し、コードを書く・確かめる・見直す・記録するのは AI に任せました。人がかけた時間は記録していないので、2 通りの方法で見積もると<strong>約 140 時間と約 440 時間</strong>です。</li>
+</ul>
+</section>
+<div class="kpis">
+<div class="kpi"><div class="v">+8.4<small> 万行</small></div><div class="k">本番コード（約 3 万 → 11.4 万行）</div></div>
+<div class="kpi"><div class="v">1,196<small> 本</small></div><div class="k">マージした PR（1 日 約 11 本）</div></div>
+<div class="kpi"><div class="v">11,310<small> 件</small></div><div class="k">テストの記述（約 1,100 件から）</div></div>
+<div class="kpi"><div class="v">140〜440<small> 時間</small></div><div class="k">人がかけた時間（2 通りの見積もり）</div></div>
+</div>
+</div></div>
+
+<main class="wrap">
 <article>
-<h1>1 人と AI で 10 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る</h1>
-<p class="meta">2026-12-19 公開 · 辻大夢（Taimu Tsuji）· <a href="#english">English summary</a></p>
+<nav class="audience" aria-label="読む人別の入口">
+<a href="#adopt"><strong>AI 導入の担当者の方へ</strong><span>ゲーム開発で試したやり方を、自社の業務にどう生かせるか</span></a>
+<a href="#tech"><strong>開発者の方へ</strong><span>使った技術と設計の工夫、Gemini の動画をゲームの動きに変えた流れ</span></a>
+<a href="#author"><strong>キャリアエージェント・採用担当の方へ</strong><span>この開発で発揮した技術と力、連絡先</span></a>
+<a href="#game"><strong>ゲーム開発者・ゲームが好きな方へ</strong><span>どんなゲームか、画面写真つきで</span></a>
+</nav>
 
-<p class="lead">人 1 人と AI（Claude Code・Codex）で、10 か月（集中期は 4 か月）に本番コード約 11 万行・テスト 10,892 件・PR 1,187 本の経営学習ゲームを作った。従来の見積式（COCOMO II の標準値）では約 400 人月・16 人で約 25 か月かかる規模で、人の工数は推定 1.3〜3.0 人月。控えめに見ても 15 倍、見積式どおりなら 100 倍を超える差になる。</p>
+<h2 id="game">MBA-GAME はどんなゲーム？</h2>
+<p class="answer">MBA-GAME は、経営シミュレーションゲームと中小企業診断士試験の勉強をひとつにした、スマホで遊べるアプリです。</p>
+<p>業界を選んで会社を立ち上げ、社員を雇い、製品を作り、毎月の決算を乗り越えながら上場を目指します。ひとりで遊ぶモードは通信なしで最後まで楽しめ、Android アプリ版と、2 人で遊べる通信対戦もあります。</p>
+<div class="shots">
+<figure><img src="img/home.jpg" alt="ホーム画面。今日の学習目安と、会社をつくる入口" width="448" height="952" loading="lazy"><figcaption>ホーム：学習と経営の入口</figcaption></figure>
+<figure><img src="img/industry.jpg" alt="会社を作る画面。IT・AI・製薬・量子技術などの業界を選ぶ" width="448" height="952" loading="lazy"><figcaption>業界を選んで会社を作る</figcaption></figure>
+<figure><img src="img/hiring.jpg" alt="採用の画面。候補者の能力値と月給" width="448" height="952" loading="lazy"><figcaption>候補者を比べて採用する</figcaption></figure>
+<figure><img src="img/overview.jpg" alt="経営の概要画面。オフィスの様子、今週のニュース、上場の判定" width="448" height="952" loading="lazy"><figcaption>オフィスとニュース、上場の条件</figcaption></figure>
+</div>
+<p class="note">画面は開発中のものです（2026-12-19 時点）。</p>
 
-<p>MBA-GAME は、経営シミュレーションゲームと中小企業診断士試験の学習を 1 つにした、スマホ向けのアプリである。ソロは完全にオフラインで動き、Android アプリと 2 人の通信対戦もある。この記事は、その制作を git 履歴と AI の記録から定量的にまとめたものである。</p>
-
-<h2>主な数字</h2>
+<h2 id="what">3〜4 か月で何ができた？</h2>
+<p class="answer">2026 年 8 月 30 日と 12 月 19 日の時点を比べると、MBA-GAME の本番コードは約 3.8 倍、テストの記述は約 10 倍、確認用のスクリプトは約 19 倍、文書は約 9 倍になり、Android アプリと通信対戦も加わりました。</p>
+<p>コードやテスト、文書の量は、本格的に作り始める直前の 8 月 30 日と、12 月 19 日の main（完成版のコードを置く場所）を比べています。コミットや PR、作業時間は 9 月 1 日〜12 月 19 日の 110 日間で数えました。</p>
 <div class="table-wrap"><table>
-<tr><th>指標</th><th>値</th></tr>
-<tr><td>期間</td><td>2026-02-18〜2026-12-19（304 日・コミットのある日 112 日）</td></tr>
-<tr><td>本番コード（TypeScript・空行を除く）</td><td>111,491 行（コメントを除くと約 87,000 行）</td></tr>
-<tr><td>テスト</td><td>1,041 ファイル・約 170,000 行・10,892 件</td></tr>
-<tr><td>検査スクリプト・道具</td><td>約 200 本・約 35,000 行</td></tr>
-<tr><td>コミット / PR / Issue</td><td>1,336 / 1,211（マージ 1,187） / 181（解決 179）</td></tr>
-<tr><td>人の実働（推定）</td><td>約 200〜480 時間（1.3〜3.0 人月）</td></tr>
-<tr><td>従来の見積（COCOMO II 標準）</td><td>約 400 人月・約 25 か月・平均 16 人</td></tr>
+<caption>2026 年 8 月 30 日と 12 月 19 日の main の比較（行数は空行を除いています）</caption>
+<tr><th>区分</th><th class="num">8 月 30 日</th><th class="num">12 月 19 日</th><th class="num">増えた量</th></tr>
+<tr><td>本番コード（TypeScript）</td><td class="num">29,944 行</td><td class="num">113,944 行</td><td class="num">+84,000 行</td></tr>
+<tr><td>うち通信対戦とサーバー</td><td class="num">0 行</td><td class="num">6,042 行</td><td class="num">+6,042 行</td></tr>
+<tr><td>テストのファイル</td><td class="num">42</td><td class="num">1,073</td><td class="num">+1,031</td></tr>
+<tr><td>テストのコード</td><td class="num">13,399 行</td><td class="num">175,794 行</td><td class="num">+162,395 行</td></tr>
+<tr><td>テストの記述（it・test の数）</td><td class="num">1,120 件</td><td class="num">11,310 件</td><td class="num">+10,190 件</td></tr>
+<tr><td>確認用のスクリプト（scripts/）</td><td class="num">11 本</td><td class="num">204 本</td><td class="num">+193 本</td></tr>
+<tr><td>CSS（明暗 2 テーマ）</td><td class="num">7,352 行</td><td class="num">15,312 行</td><td class="num">+7,960 行</td></tr>
+<tr><td>文書（仕様・決定・引き継ぎ）</td><td class="num">約 13 万字</td><td class="num">約 117 万字</td><td class="num">+約 104 万字</td></tr>
 </table></div>
-
-<h2>期間：10〜12 月に 8 割が集中した</h2>
-<p>経営ゲーム単体だった 2〜7 月は低速で、8 月 24 日に学習モードを統合し、9 月に PR とレビューの流れに乗ってから一気に加速した。10 月 1 日〜12 月 19 日の 80 日でマージした PR は 1,086 本、1 日平均 13.6 本。</p>
-<figure>
-<svg class="chart-wide" viewBox="0 0 760 310" role="img" aria-label="月別コミット数。全 1,336 件のうち 10〜12 月が 1,083 件（81%）" font-size="13">
-<text class="t" x="40" y="24" font-size="16" font-weight="600">コミットの 8 割が 10〜12 月に集中</text>
-<text class="m" x="40" y="46">全 1,336 件のうち 10〜12 月が 1,083 件（81%）</text>
-<line class="axis" x1="40" x2="720" y1="270" y2="270" stroke-width="1"/>
-<rect class="bar" x="53.9" y="266.0" width="34" height="4.0"><title>2月: 11 件</title></rect>
-<text class="t" x="70.9" y="260.0" text-anchor="middle">11</text>
-<text class="m" x="70.9" y="290" text-anchor="middle">2月</text>
-<text class="m" x="70.9" y="240.0" text-anchor="middle" font-size="12">初回コミット</text>
-<rect class="bar" x="115.7" y="267.5" width="34" height="2.5"><title>3月: 7 件</title></rect>
-<text class="t" x="132.7" y="261.5" text-anchor="middle">7</text>
-<text class="m" x="132.7" y="290" text-anchor="middle">3月</text>
-<rect class="bar" x="177.5" y="263.5" width="34" height="6.5"><title>4月: 18 件</title></rect>
-<text class="t" x="194.5" y="257.5" text-anchor="middle">18</text>
-<text class="m" x="194.5" y="290" text-anchor="middle">4月</text>
-<rect class="bar" x="239.4" y="265.7" width="34" height="4.3"><title>5月: 12 件</title></rect>
-<text class="t" x="256.4" y="259.7" text-anchor="middle">12</text>
-<text class="m" x="256.4" y="290" text-anchor="middle">5月</text>
-<rect class="bar" x="301.2" y="268.2" width="34" height="1.8"><title>6月: 5 件</title></rect>
-<text class="t" x="318.2" y="262.2" text-anchor="middle">5</text>
-<text class="m" x="318.2" y="290" text-anchor="middle">6月</text>
-<rect class="bar" x="363.0" y="257.4" width="34" height="12.6"><title>7月: 35 件</title></rect>
-<text class="t" x="380.0" y="251.4" text-anchor="middle">35</text>
-<text class="m" x="380.0" y="290" text-anchor="middle">7月</text>
-<rect class="bar" x="424.8" y="246.9" width="34" height="23.1"><title>8月: 64 件</title></rect>
-<text class="t" x="441.8" y="240.9" text-anchor="middle">64</text>
-<text class="m" x="441.8" y="290" text-anchor="middle">8月</text>
-<text class="m" x="441.8" y="220.9" text-anchor="middle" font-size="12">学習モード統合</text>
-<rect class="bar" x="486.6" y="233.6" width="34" height="36.4"><title>9月: 101 件</title></rect>
-<text class="t" x="503.6" y="227.6" text-anchor="middle">101</text>
-<text class="m" x="503.6" y="290" text-anchor="middle">9月</text>
-<text class="m" x="503.6" y="191.6" text-anchor="middle" font-size="12">PR運用へ</text>
-<rect class="bar focus" x="548.5" y="165.8" width="34" height="104.2"><title>10月: 289 件</title></rect>
-<text class="t" x="565.5" y="159.8" text-anchor="middle">289</text>
-<text class="m" x="565.5" y="290" text-anchor="middle">10月</text>
-<rect class="bar focus" x="610.3" y="80.0" width="34" height="190.0"><title>11月: 527 件</title></rect>
-<text class="t" x="627.3" y="74.0" text-anchor="middle">527</text>
-<text class="m" x="627.3" y="290" text-anchor="middle">11月</text>
-<rect class="bar focus" x="672.1" y="173.7" width="34" height="96.3"><title>12月: 267 件</title></rect>
-<text class="t" x="689.1" y="167.7" text-anchor="middle">267</text>
-<text class="m" x="689.1" y="290" text-anchor="middle">12月</text>
-<text class="m" x="689.1" y="147.7" text-anchor="middle" font-size="12">19日まで</text>
+<p>コードを書く以外の仕事も、同じ期間にたくさんありました。</p>
+<ul>
+<li>テストのコードは、本番のコードの 1.5 倍の量になりました。確認用のスクリプトは 204 本になり、そのうち約 140 本は、ブラウザや Android の実機を実際に操作して、画面の流れや配色、お金の計算、音、オフラインでの動きを確かめます。</li>
+<li>Android アプリを一から作り、Pixel と Xperia の実機で確かめながら、アプリを組み立てて端末に入れるまでの流れを自動にしました（関わる変更 61 件）。</li>
+<li>2 人で遊べる通信対戦と、そのためのサーバーも一から作りました（関わる変更 51 件）。</li>
+<li>仕様や決めたことの記録、引き継ぎのメモ、製品の評価なども書きためていて、文書だけの変更が 126 件ありました。</li>
+</ul>
+<h3>なぜ「3〜4 か月」なの？</h3>
+<p>最初のコミットは 2026 年 2 月ですが、8 月までは経営ゲームの部分を少しずつ進めていた程度でした。PR とレビューの流れで本格的に作り始めたのが 9 月からで、全コミットの約 9 割（1,346 件中 1,194 件）がこの期間に入っています。PR もすべて 9 月以降です。</p>
+<figure class="chart">
+<svg class="chart-wide" viewBox="0 0 760 300" role="img" aria-label="半月ごとのコミット数。全 1,346 件のうち 9 月以降が 1,194 件（約 9 割）" font-size="12">
+<text class="t" x="40" y="18" font-weight="700" font-size="14">コミットの約 9 割が 9 月以降の 3〜4 か月に集中</text>
+<text class="m" x="40" y="36">全 1,346 件のうち 9 月 1 日〜12 月 19 日が 1,194 件</text>
+<line class="axis" x1="40" x2="748" y1="200.6" y2="200.6"/><text class="m" x="34" y="204.6" text-anchor="end">100</text>
+<line class="axis" x1="40" x2="748" y1="141.1" y2="141.1"/><text class="m" x="34" y="145.1" text-anchor="end">200</text>
+<line class="axis" x1="40" x2="748" y1="81.7" y2="81.7"/><text class="m" x="34" y="85.7" text-anchor="end">300</text>
+<rect class="bar" x="43.0" y="260.0" width="26.2" height="0.0" rx="2"/>
+<text class="m" x="72.2" y="276" text-anchor="middle">2月</text>
+<rect class="bar" x="75.2" y="253.5" width="26.2" height="6.5" rx="2"/>
+<rect class="bar" x="107.4" y="257.6" width="26.2" height="2.4" rx="2"/>
+<text class="m" x="136.5" y="276" text-anchor="middle">3月</text>
+<rect class="bar" x="139.5" y="258.2" width="26.2" height="1.8" rx="2"/>
+<rect class="bar" x="171.7" y="260.0" width="26.2" height="0.0" rx="2"/>
+<text class="m" x="200.9" y="276" text-anchor="middle">4月</text>
+<rect class="bar" x="203.9" y="249.3" width="26.2" height="10.7" rx="2"/>
+<rect class="bar" x="236.1" y="255.8" width="26.2" height="4.2" rx="2"/>
+<text class="m" x="265.3" y="276" text-anchor="middle">5月</text>
+<rect class="bar" x="268.3" y="257.0" width="26.2" height="3.0" rx="2"/>
+<rect class="bar" x="300.5" y="257.0" width="26.2" height="3.0" rx="2"/>
+<text class="m" x="329.6" y="276" text-anchor="middle">6月</text>
+<rect class="bar" x="332.6" y="260.0" width="26.2" height="0.0" rx="2"/>
+<rect class="bar" x="364.8" y="252.3" width="26.2" height="7.7" rx="2"/>
+<text class="m" x="394.0" y="276" text-anchor="middle">7月</text>
+<rect class="bar" x="397.0" y="246.9" width="26.2" height="13.1" rx="2"/>
+<rect class="bar" x="429.2" y="257.6" width="26.2" height="2.4" rx="2"/>
+<text class="m" x="458.4" y="276" text-anchor="middle">8月</text>
+<rect class="bar" x="461.4" y="224.3" width="26.2" height="35.7" rx="2"/>
+<text class="t" x="474.5" y="220.3" text-anchor="middle">60</text>
+<rect class="bar focus" x="493.5" y="243.9" width="26.2" height="16.1" rx="2"/>
+<text class="m" x="522.7" y="276" text-anchor="middle">9月</text>
+<rect class="bar focus" x="525.7" y="216.0" width="26.2" height="44.0" rx="2"/>
+<text class="t" x="538.8" y="212.0" text-anchor="middle">74</text>
+<rect class="bar focus" x="557.9" y="233.8" width="26.2" height="26.2" rx="2"/>
+<text class="m" x="587.1" y="276" text-anchor="middle">10月</text>
+<rect class="bar focus" x="590.1" y="114.4" width="26.2" height="145.6" rx="2"/>
+<text class="t" x="603.2" y="110.4" text-anchor="middle">245</text>
+<rect class="bar focus" x="622.3" y="57.3" width="26.2" height="202.7" rx="2"/>
+<text class="t" x="635.4" y="53.3" text-anchor="middle">341</text>
+<text class="m" x="651.5" y="276" text-anchor="middle">11月</text>
+<rect class="bar focus" x="654.5" y="149.4" width="26.2" height="110.6" rx="2"/>
+<text class="t" x="667.5" y="145.4" text-anchor="middle">186</text>
+<rect class="bar focus" x="686.6" y="141.1" width="26.2" height="118.9" rx="2"/>
+<text class="t" x="699.7" y="137.1" text-anchor="middle">200</text>
+<text class="m" x="715.8" y="276" text-anchor="middle">12月</text>
+<rect class="bar focus" x="718.8" y="214.2" width="26.2" height="45.8" rx="2"/>
+<text class="t" x="731.9" y="210.2" text-anchor="middle">77</text>
+<line class="axis" x1="493.5" x2="745.0" y1="288" y2="288" stroke-width="2" style="stroke:var(--brand)"/>
+<text class="accent" x="619.3" y="299" text-anchor="middle" font-weight="700">本格的に作った 3〜4 か月</text>
 </svg>
-<svg class="chart-narrow" viewBox="0 0 360 378" role="img" aria-label="月別コミット数。全 1,336 件のうち 10〜12 月が 1,083 件（81%）" font-size="13">
-<text class="t" x="0" y="20" font-size="15" font-weight="600">コミットの 8 割が 10〜12 月に集中</text>
-<text class="m" x="0" y="42" font-size="12">全 1,336 件のうち 10〜12 月が 1,083 件（81%）</text>
-<text class="m" x="36" y="76" text-anchor="end">2月</text>
-<rect class="bar" x="44" y="62" width="4.2" height="18"><title>2月: 11 件</title></rect>
-<text class="t" x="54.2" y="76">11　初回コミット</text>
-<text class="m" x="36" y="104" text-anchor="end">3月</text>
-<rect class="bar" x="44" y="90" width="2.7" height="18"><title>3月: 7 件</title></rect>
-<text class="t" x="52.7" y="104">7</text>
-<text class="m" x="36" y="132" text-anchor="end">4月</text>
-<rect class="bar" x="44" y="118" width="6.8" height="18"><title>4月: 18 件</title></rect>
-<text class="t" x="56.8" y="132">18</text>
-<text class="m" x="36" y="160" text-anchor="end">5月</text>
-<rect class="bar" x="44" y="146" width="4.6" height="18"><title>5月: 12 件</title></rect>
-<text class="t" x="54.6" y="160">12</text>
-<text class="m" x="36" y="188" text-anchor="end">6月</text>
-<rect class="bar" x="44" y="174" width="1.9" height="18"><title>6月: 5 件</title></rect>
-<text class="t" x="51.9" y="188">5</text>
-<text class="m" x="36" y="216" text-anchor="end">7月</text>
-<rect class="bar" x="44" y="202" width="13.3" height="18"><title>7月: 35 件</title></rect>
-<text class="t" x="63.3" y="216">35</text>
-<text class="m" x="36" y="244" text-anchor="end">8月</text>
-<rect class="bar" x="44" y="230" width="24.3" height="18"><title>8月: 64 件</title></rect>
-<text class="t" x="74.3" y="244">64　学習モード統合</text>
-<text class="m" x="36" y="272" text-anchor="end">9月</text>
-<rect class="bar" x="44" y="258" width="38.3" height="18"><title>9月: 101 件</title></rect>
-<text class="t" x="88.3" y="272">101　PR運用へ</text>
-<text class="m" x="36" y="300" text-anchor="end">10月</text>
-<rect class="bar focus" x="44" y="286" width="109.7" height="18"><title>10月: 289 件</title></rect>
-<text class="t" x="159.7" y="300">289</text>
-<text class="m" x="36" y="328" text-anchor="end">11月</text>
-<rect class="bar focus" x="44" y="314" width="200.0" height="18"><title>11月: 527 件</title></rect>
-<text class="t" x="250.0" y="328">527</text>
-<text class="m" x="36" y="356" text-anchor="end">12月</text>
-<rect class="bar focus" x="44" y="342" width="101.3" height="18"><title>12月: 267 件</title></rect>
-<text class="t" x="151.3" y="356">267　19日まで</text>
+<svg class="chart-narrow" viewBox="0 0 360 384" role="img" aria-label="半月ごとのコミット数。全 1,346 件のうち 9 月以降が 1,194 件（約 9 割）" font-size="11">
+<text class="t" x="0" y="16" font-weight="700" font-size="13">コミットの約 9 割が 9 月以降に</text>
+<text class="m" x="0" y="32">1,346 件中 1,194 件（9/1〜12/19）</text>
+<text class="m" x="68" y="54" text-anchor="end">2月前半</text>
+<rect class="bar" x="74" y="45" width="1.0" height="11" rx="2"/>
+<text class="t" x="79.0" y="54">0</text>
+<text class="m" x="68" y="69" text-anchor="end">2月後半</text>
+<rect class="bar" x="74" y="60" width="7.5" height="11" rx="2"/>
+<text class="t" x="85.5" y="69">11</text>
+<text class="m" x="68" y="84" text-anchor="end">3月前半</text>
+<rect class="bar" x="74" y="75" width="2.7" height="11" rx="2"/>
+<text class="t" x="80.7" y="84">4</text>
+<text class="m" x="68" y="99" text-anchor="end">3月後半</text>
+<rect class="bar" x="74" y="90" width="2.0" height="11" rx="2"/>
+<text class="t" x="80.0" y="99">3</text>
+<text class="m" x="68" y="114" text-anchor="end">4月前半</text>
+<rect class="bar" x="74" y="105" width="1.0" height="11" rx="2"/>
+<text class="t" x="79.0" y="114">0</text>
+<text class="m" x="68" y="129" text-anchor="end">4月後半</text>
+<rect class="bar" x="74" y="120" width="12.3" height="11" rx="2"/>
+<text class="t" x="90.3" y="129">18</text>
+<text class="m" x="68" y="144" text-anchor="end">5月前半</text>
+<rect class="bar" x="74" y="135" width="4.8" height="11" rx="2"/>
+<text class="t" x="82.8" y="144">7</text>
+<text class="m" x="68" y="159" text-anchor="end">5月後半</text>
+<rect class="bar" x="74" y="150" width="3.4" height="11" rx="2"/>
+<text class="t" x="81.4" y="159">5</text>
+<text class="m" x="68" y="174" text-anchor="end">6月前半</text>
+<rect class="bar" x="74" y="165" width="3.4" height="11" rx="2"/>
+<text class="t" x="81.4" y="174">5</text>
+<text class="m" x="68" y="189" text-anchor="end">6月後半</text>
+<rect class="bar" x="74" y="180" width="1.0" height="11" rx="2"/>
+<text class="t" x="79.0" y="189">0</text>
+<text class="m" x="68" y="204" text-anchor="end">7月前半</text>
+<rect class="bar" x="74" y="195" width="8.9" height="11" rx="2"/>
+<text class="t" x="86.9" y="204">13</text>
+<text class="m" x="68" y="219" text-anchor="end">7月後半</text>
+<rect class="bar" x="74" y="210" width="15.0" height="11" rx="2"/>
+<text class="t" x="93.0" y="219">22</text>
+<text class="m" x="68" y="234" text-anchor="end">8月前半</text>
+<rect class="bar" x="74" y="225" width="2.7" height="11" rx="2"/>
+<text class="t" x="80.7" y="234">4</text>
+<text class="m" x="68" y="249" text-anchor="end">8月後半</text>
+<rect class="bar" x="74" y="240" width="41.0" height="11" rx="2"/>
+<text class="t" x="119.0" y="249">60</text>
+<text class="m" x="68" y="264" text-anchor="end">9月前半</text>
+<rect class="bar focus" x="74" y="255" width="18.4" height="11" rx="2"/>
+<text class="t" x="96.5" y="264">27</text>
+<text class="m" x="68" y="279" text-anchor="end">9月後半</text>
+<rect class="bar focus" x="74" y="270" width="50.6" height="11" rx="2"/>
+<text class="t" x="128.6" y="279">74</text>
+<text class="m" x="68" y="294" text-anchor="end">10月前半</text>
+<rect class="bar focus" x="74" y="285" width="30.1" height="11" rx="2"/>
+<text class="t" x="108.1" y="294">44</text>
+<text class="m" x="68" y="309" text-anchor="end">10月後半</text>
+<rect class="bar focus" x="74" y="300" width="167.4" height="11" rx="2"/>
+<text class="t" x="245.4" y="309">245</text>
+<text class="m" x="68" y="324" text-anchor="end">11月前半</text>
+<rect class="bar focus" x="74" y="315" width="233.0" height="11" rx="2"/>
+<text class="t" x="311.0" y="324">341</text>
+<text class="m" x="68" y="339" text-anchor="end">11月後半</text>
+<rect class="bar focus" x="74" y="330" width="127.1" height="11" rx="2"/>
+<text class="t" x="205.1" y="339">186</text>
+<text class="m" x="68" y="354" text-anchor="end">12月前半</text>
+<rect class="bar focus" x="74" y="345" width="136.7" height="11" rx="2"/>
+<text class="t" x="214.7" y="354">200</text>
+<text class="m" x="68" y="369" text-anchor="end">12月後半</text>
+<rect class="bar focus" x="74" y="360" width="52.6" height="11" rx="2"/>
+<text class="t" x="130.6" y="369">77</text>
 </svg>
-<figcaption>月別コミット数（2026 年。12 月は 19 日まで）。出典：MBA-GAME の git 履歴</figcaption>
+<figcaption>半月ごとのコミット数（2026 年 2 月〜12 月 19 日）。オレンジが 9 月以降です。出典：MBA-GAME の git の履歴</figcaption>
 </figure>
 
-<h2>コード量：本番より検査のコードが多い</h2>
-<p>テスト 17 万行と検査の道具 3.5 万行で、本番 11 万行の約 1.8 倍になる。</p>
+<h2 id="method">人と AI はどう役割を分けた？</h2>
+<p class="answer">人は「何を作るか決める」ことと「実機で遊んで確かめる」ことを受け持ち、コードを書く・確かめる・見直す・記録するのは AI に任せました。</p>
+<figure class="diagram">
+<svg class="diagram-wide" viewBox="0 0 760 160" role="img" aria-label="1 つの変更の流れ：人が決める、AI が書く、AI が確かめる、別の AI がレビュー、人が実機で遊んで確認、気づいたことを次の決定へ">
+<rect class="box human" x="0.0" y="20" width="132" height="64" rx="10" stroke-width="1.5"/><text class="accent" x="66.0" y="46" text-anchor="middle" font-weight="700" font-size="15">人が決める</text><text class="m" x="66.0" y="68" text-anchor="middle" font-size="12">何を作るか・優先順位</text>
+<line class="arrow" x1="134.0" y1="52.0" x2="155.0" y2="52.0" stroke-width="1.6"/><polygon class="arrowhead" points="155.0,52.0 147.8,55.5 147.8,48.5"/>
+<rect class="box" x="157.0" y="20" width="132" height="64" rx="10" stroke-width="1.5"/><text class="t" x="223.0" y="46" text-anchor="middle" font-weight="700" font-size="15">AI が書く</text><text class="m" x="223.0" y="68" text-anchor="middle" font-size="12">コードとテスト</text>
+<line class="arrow" x1="291.0" y1="52.0" x2="312.0" y2="52.0" stroke-width="1.6"/><polygon class="arrowhead" points="312.0,52.0 304.8,55.5 304.8,48.5"/>
+<rect class="box" x="314.0" y="20" width="132" height="64" rx="10" stroke-width="1.5"/><text class="t" x="380.0" y="46" text-anchor="middle" font-weight="700" font-size="15">AI が確かめる</text><text class="m" x="380.0" y="68" text-anchor="middle" font-size="12">テスト・ブラウザ・配色</text>
+<line class="arrow" x1="448.0" y1="52.0" x2="469.0" y2="52.0" stroke-width="1.6"/><polygon class="arrowhead" points="469.0,52.0 461.8,55.5 461.8,48.5"/>
+<rect class="box" x="471.0" y="20" width="132" height="64" rx="10" stroke-width="1.5"/><text class="t" x="537.0" y="46" text-anchor="middle" font-weight="700" font-size="15">別の AI がレビュー</text><text class="m" x="537.0" y="68" text-anchor="middle" font-size="12">PR ごとに見直す</text>
+<line class="arrow" x1="605.0" y1="52.0" x2="626.0" y2="52.0" stroke-width="1.6"/><polygon class="arrowhead" points="626.0,52.0 618.8,55.5 618.8,48.5"/>
+<rect class="box human" x="628.0" y="20" width="132" height="64" rx="10" stroke-width="1.5"/><text class="accent" x="694.0" y="46" text-anchor="middle" font-weight="700" font-size="15">人が遊んで確認</text><text class="m" x="694.0" y="68" text-anchor="middle" font-size="12">実機で遊んで確かめる</text>
+<path class="arrow" d="M694.0,86 V128 H66.0 V94" stroke-width="1.6"/>
+<polygon class="arrowhead" points="66.0,86 61.0,95 71.0,95"/>
+<text class="m" x="380.0" y="148" text-anchor="middle" font-size="12">気づいたことは次の決定へ（決めたことの記録 D-1〜D-160）</text></svg>
+<svg class="diagram-narrow" viewBox="0 0 360 468" role="img" aria-label="1 つの変更の流れ：人が決める、AI が書く、AI が確かめる、別の AI がレビュー、人が実機で遊んで確認、気づいたことを次の決定へ">
+<rect class="box human" x="60.0" y="10" width="240" height="64" rx="10" stroke-width="1.5"/><text class="accent" x="180.0" y="36" text-anchor="middle" font-weight="700" font-size="15">人が決める</text><text class="m" x="180.0" y="58" text-anchor="middle" font-size="12">何を作るか・優先順位</text>
+<line class="arrow" x1="180.0" y1="76" x2="180.0" y2="94" stroke-width="1.6"/><polygon class="arrowhead" points="180.0,94 176.5,86.8 183.5,86.8"/>
+<rect class="box" x="60.0" y="96" width="240" height="64" rx="10" stroke-width="1.5"/><text class="t" x="180.0" y="122" text-anchor="middle" font-weight="700" font-size="15">AI が書く</text><text class="m" x="180.0" y="144" text-anchor="middle" font-size="12">コードとテスト</text>
+<line class="arrow" x1="180.0" y1="162" x2="180.0" y2="180" stroke-width="1.6"/><polygon class="arrowhead" points="180.0,180 176.5,172.8 183.5,172.8"/>
+<rect class="box" x="60.0" y="182" width="240" height="64" rx="10" stroke-width="1.5"/><text class="t" x="180.0" y="208" text-anchor="middle" font-weight="700" font-size="15">AI が確かめる</text><text class="m" x="180.0" y="230" text-anchor="middle" font-size="12">テスト・ブラウザ・配色</text>
+<line class="arrow" x1="180.0" y1="248" x2="180.0" y2="266" stroke-width="1.6"/><polygon class="arrowhead" points="180.0,266 176.5,258.8 183.5,258.8"/>
+<rect class="box" x="60.0" y="268" width="240" height="64" rx="10" stroke-width="1.5"/><text class="t" x="180.0" y="294" text-anchor="middle" font-weight="700" font-size="15">別の AI がレビュー</text><text class="m" x="180.0" y="316" text-anchor="middle" font-size="12">PR ごとに見直す</text>
+<line class="arrow" x1="180.0" y1="334" x2="180.0" y2="352" stroke-width="1.6"/><polygon class="arrowhead" points="180.0,352 176.5,344.8 183.5,344.8"/>
+<rect class="box human" x="60.0" y="354" width="240" height="64" rx="10" stroke-width="1.5"/><text class="accent" x="180.0" y="380" text-anchor="middle" font-weight="700" font-size="15">人が遊んで確認</text><text class="m" x="180.0" y="402" text-anchor="middle" font-size="12">実機で遊んで確かめる</text>
+<path class="arrow" d="M302.0,386.0 H346 V42.0 H310.0" stroke-width="1.6"/>
+<polygon class="arrowhead" points="302.0,42.0 311.0,37.0 311.0,47.0"/>
+<text class="m" x="180.0" y="456" text-anchor="middle" font-size="12">気づいたことは次の決定へ（D-1〜D-160）</text></svg>
+<figcaption>開発が回る流れ。オレンジの枠が人の担当です</figcaption>
+</figure>
+<p>AI は 3 種類を、それぞれ得意なところで使い分けました。</p>
 <div class="table-wrap"><table>
-<tr><th>区分</th><th class="num">ファイル</th><th class="num">行（空行を除く）</th><th>中身</th></tr>
-<tr><td>経営モード</td><td class="num">523</td><td class="num">91,804</td><td>管理ロジック・UI・設定と数値表・オフィス描画・対戦</td></tr>
-<tr><td>修行（学習）モード</td><td class="num">21</td><td class="num">8,871</td><td>過去問の出題・採点・学習計画</td></tr>
-<tr><td>通信対戦とサーバー</td><td class="num">70</td><td class="num">6,198</td><td>2 席対戦・ローカルサーバー</td></tr>
-<tr><td>共通・殻</td><td class="num">37</td><td class="num">6,535</td><td>モード切替・保存・共通定義</td></tr>
-<tr><td>CSS</td><td class="num">61</td><td class="num">15,007</td><td>明暗 2 テーマのトークンと画面</td></tr>
-<tr><td>テスト（Vitest）</td><td class="num">1,041</td><td class="num">169,621</td><td>10,892 件</td></tr>
-<tr><td>検査スクリプト</td><td class="num">約 200</td><td class="num">34,773</td><td>実ブラウザ・実機・配色・台帳・バランス</td></tr>
-<tr><td>文書（Markdown）</td><td class="num">235</td><td class="num">約 117 万字</td><td>仕様・引き継ぎ・決定の記録・製品評価</td></tr>
+<caption>AI の使い分け</caption>
+<tr><th>担い手</th><th>役割</th><th>具体的にしたこと</th></tr>
+<tr><td>Claude Code</td><td>中身（数字・判定・データ・確認）</td><td>経営の計算やお金の流れ、確認用のスクリプトを担当しました。調べもの役とレビュー役の AI（サブエージェント）も並行して動かしました</td></tr>
+<tr><td>Codex</td><td>見た目（画面・絵・レビュー）</td><td>画面や配色、オフィスや製品の絵（OpenAI の画像生成）、PR ごとの自動レビューを担当しました</td></tr>
+<tr><td>Gemini</td><td>動きと音</td><td>人物の動きを動画で作り、それを解析してゲームの動きに落とし込みました。BGM 5 曲も Gemini で作っています</td></tr>
+<tr><td>人</td><td>決めることと確かめること</td><td>何を作るか、優先順位、実機での試遊、素材の利用条件の判断</td></tr>
+</table></div>
+<p>PR ごとに、書いた AI とは別の AI がレビューしています。記録が残っている分だけでも、AI は次のくらい動いていました。</p>
+<div class="table-wrap"><table>
+<caption>AI の稼働（記録が残っている分だけ。実際はこれより多くなります）</caption>
+<tr><th>AI</th><th>記録の期間</th><th class="num">回数</th><th>稼働の目安</th></tr>
+<tr><td>Claude Code 本体</td><td>9/21〜12/19 のうち記録が残る 22 日</td><td class="num">26 セッション</td><td>会話が続いた時間 約 114 時間</td></tr>
+<tr><td>Claude Code サブエージェント</td><td>同上</td><td class="num">650 回</td><td>延べ 99 時間</td></tr>
+<tr><td>Codex（本体・サブ・自動レビュー）</td><td>9/12〜12/19</td><td class="num">1,059 スレッド</td><td>処理時間 延べ 313 時間（どれかが動いていた時間 183 時間）</td></tr>
 </table></div>
 
-<h2>工数：人は推定 200〜480 時間、AI はその裏で延べ数百時間</h2>
-<p>人の作業時間は記録が無いため、2 通りに推定して幅を持たせた。</p>
-<ul>
-<li><strong>上限 約 480 時間</strong>：コミットの間隔が 2 時間以内なら同じ作業の続きとみなし、197 回の作業のまとまりに各 30 分の準備を足した。AI だけが動いていた時間も含むので上限になる。</li>
-<li><strong>下限 約 200 時間</strong>：残っている会話記録 22 日分で、人が発言に張り付いていた時間は約 40 時間（1 日 1.8 時間）。これをコミットのある 112 日に当てはめた。</li>
-</ul>
-<p>コミットの 29% は 22 時〜翌 2 時に入っている。本業の外の時間で進めていたことが分かる。</p>
-<div class="table-wrap"><table>
-<tr><th>AI</th><th>記録の期間</th><th class="num">セッション</th><th>稼働の目安</th></tr>
-<tr><td>Claude Code 本体</td><td>9-21〜12-19 のうち 22 日</td><td class="num">26</td><td>会話が続いていた時間 約 114 時間</td></tr>
-<tr><td>Claude Code サブエージェント</td><td>同上</td><td class="num">650</td><td>延べ 99 時間</td></tr>
-<tr><td>Codex（本体・サブ・自動レビュー）</td><td>9-12〜12-19</td><td class="num">1,059</td><td>処理時間 延べ 313 時間（どれかが動いていた時間 183 時間）</td></tr>
-</table></div>
-<p>AI の記録は一部しか残っていない（それより古い分は各ツールの保持期間で消えている）ので、AI の稼働はこれより多い。</p>
-
-<h2>従来開発との比較</h2>
-<p>見積は COCOMO II（2000 年版）の標準値で出した。規模はコメントと空行を除いた本番の TypeScript 約 87,000 行とし、テスト・検査の道具・CSS・画像・文書は入れていない。</p>
-<pre>PM   = 2.94 × 87^1.0997 ≈ 399 人月
-TDEV = 3.67 × 399^0.318 ≈ 24.7 か月</pre>
-<div class="table-wrap"><table>
-<tr><th>比べ方</th><th>従来（見積）</th><th>今回の実績</th><th class="num">倍率</th></tr>
-<tr><td>COCOMO II 標準（補正 1.0）</td><td>約 400 人月・約 25 か月・平均 16 人</td><td>1.3〜3.0 人月・人 1 人</td><td class="num">130〜300 倍</td></tr>
-<tr><td>生産性 1,000〜2,000 行/人月の仮定</td><td>44〜87 人月</td><td>同上</td><td class="num">15〜65 倍</td></tr>
-<tr><td>暦の期間</td><td>約 25 か月</td><td>10 か月（集中期 4 か月）</td><td class="num">2.5〜6 倍</td></tr>
-</table></div>
-<p>割り引いて読むべき点が 3 つある。AI の書くコードは行数が多くなりやすく、行数基準の見積は膨らむ。COCOMO は 2000 年前後の業務システムで較正された式で、個人のゲーム開発には当てはまりにくい。人の時間は推定である。それでも、見積に入れていないテスト・実機検査・Android 化・通信対戦・文書まで含めると、差はむしろ広がる。</p>
-
-<h2>効率を生んだ 7 つの仕組み</h2>
-<p>人は「決める・試遊する」に集中し、書く・検査する・記録するは AI に渡す分担を、早い段階で仕組みにした。</p>
+<h3 id="gemini">Gemini で動画を作り、それをもとに動きを作りました</h3>
+<p class="answer">社員の動きは、1 コマずつ手で描く代わりに、Gemini で動画を作り、その動画を専用の道具で解析してゲームの部品に作り直しました。</p>
 <ol>
-<li><strong>規約の正本を 1 つに</strong>：Claude Code と Codex が同じ規約ファイルを読む。どのセッションでも同じ前提で書ける。</li>
-<li><strong>触ったら回す検査の索引</strong>：変更の種類ごとに回す検査を表にし、約 200 本の道具を用意した。AI が自分で検証して PR を出せる。</li>
-<li><strong>事故から決まりを足す</strong>：起きた事故を 13 項の決まりとそれを止めるテストにした。同じ失敗を 2 回しない。</li>
-<li><strong>人は決めるだけ</strong>：決定を D-1〜D-160 として記録し、判断待ちを 1 か所にまとめた。</li>
-<li><strong>セッションをまたぐ引き継ぎ</strong>：引き継ぎの文書 50 本と掲示板で、AI の記憶が切れても続く。</li>
-<li><strong>役割の分業と相互レビュー</strong>：数字・判定・データは Claude Code、画面と見た目は Codex。PR ごとに別の AI がレビューする。</li>
-<li><strong>AI による製品評価</strong>：初見・ソロ経営・学習との融合・人と組織・長期・対戦の 6 本の評価で、遊び手の目線の指摘を量産した。</li>
+<li>人物の絵をもとに、Gemini で「斜めに歩く」「座る」「飲む」「伸びをする」などの短い動画を作ります。背景は、あとで抜きやすい赤紫一色にしておきます。</li>
+<li>Python と ffmpeg で作った専用の道具が、歩きの 1 周期を自動で見つけて 12 コマを等間隔に選び、背景を抜き、背丈と足元の位置をそろえて、絵（PNG）と座標（JSON）の組にします。</li>
+<li>周期が取れない、背景がうまく抜けない、人が画面の端にはみ出している、といった使えない動画は、理由を出して止めます。</li>
+<li>決まった場所に置けば、ゲームがそのまま読み込みます。名前と中身が食い違っていればビルドの段階で止まります。形はテストで確かめ、動きが自然かどうかは人が実機で見て決めました。</li>
+</ol>
+<p>こうして、社員 11 人の斜め前・斜め後ろの歩き 22 本（各 12 コマ）、白衣や作業着など業界ごとの服装の歩き 24 本、設備を使う動作 6 種類ができました。横向きの歩きは、公開されているモーションキャプチャ（CMU）の 1 周期をもとに、関節の部品を動かして描いています。</p>
+<p>つまずいたところもありました。斜め前に歩く動画では、体は正面を向いたまま足だけが進んでしまったのです。元の絵が「体は正面で顔だけ横」だったのが原因で、先に Gemini で絵を「体ごと斜め」に描き直してから動画にしたら、うまくいきました。</p>
+
+<h2 id="tech">技術の中身（エンジニアの方向け）</h2>
+<p class="answer">TypeScript（strict）で書いた 1 つのコードを、オフラインで動く Web アプリ、Android アプリ、2 人対戦の 3 つの形で動かしています。AI が書いたコードは、型・テスト・実際のブラウザ・実機の 4 段階で確かめました。</p>
+<div class="table-wrap"><table>
+<caption>使った技術</caption>
+<tr><th>層</th><th>技術</th><th>使い方</th></tr>
+<tr><td>言語・ビルド</td><td>TypeScript（strict）・Vite 8（Rolldown）</td><td>strict に加えて noUnusedLocals・noUnusedParameters も有効にし、使っていない変数や引数もコンパイルの段階で止めます</td></tr>
+<tr><td>画面</td><td>Lit 3・素の DOM・Chart.js</td><td>経営の画面は Lit のテンプレート、学習の画面は素の DOM で作りました。どちらもインラインのイベント属性は使いません</td></tr>
+<tr><td>オフィスの描画</td><td>画像のシート（PNG＋JSON）と CSS</td><td>斜めから見下ろしたオフィスと歩く社員を、画像のシートと CSS の配置で描いています（Canvas は服の色を塗り替えるときだけ使います）</td></tr>
+<tr><td>保存</td><td>LocalForage（IndexedDB）・Zod・チェックサム</td><td>読み込むときに、データの形を Zod で、中身が壊れていないかをチェックサムで確かめます。昔のセーブデータが読めなくならないよう、保存の部分には手を入れない決まりにしました</td></tr>
+<tr><td>オフライン</td><td>Service Worker（vite-plugin-pwa）</td><td>ひとりで遊ぶモードは、起動から最後まで通信なしで遊べます</td></tr>
+<tr><td>Android</td><td>Capacitor 9</td><td>アプリ（APK）の組み立てから実機に入れるところまでを、Python で自動にしました</td></tr>
+<tr><td>通信対戦</td><td>WebSocket・Node のサーバー・Cloudflare Workers（Durable Objects）の試作</td><td>サーバーはゲームの計算をしません。2 台の端末が同じ乱数の種とプレイヤーの手から 1 週間分を計算し、サーバーは週ごとに 2 台の状態のハッシュを比べます。一致すれば次の週へ進み、食い違えば計算し直してもらい、2 度目も合わなければ対戦を止めます</td></tr>
+<tr><td>テスト</td><td>Vitest・jsdom</td><td>テストのファイルは 1,073 本あります。変更の前後で結果が変わらないか（golden）、崩れてはいけない条件（invariants）、自動で長く遊ばせてゲームの釣り合いを見る検査などがあります</td></tr>
+<tr><td>実際のブラウザ・実機</td><td>headless Chrome・Chrome DevTools Protocol</td><td>確認用のスクリプト 204 本のうち約 140 本が、CDP で headless Chrome を直接操作します。Android 実機の WebView にも同じ方法でつないでいます</td></tr>
+<tr><td>CI</td><td>GitHub Actions・CodeQL</td><td>CI（変更を取り込む前に自動で確かめる仕組み）で、型・ビルド・テストを回します。Codex のレビューが終わって指摘が残っていないと main に取り込めない関門（必須チェック）と、文書だけの変更では重い検査を省く仕組みも自作しました</td></tr>
+</table></div>
+<h3>設計で大事にしたこと</h3>
+<ul>
+<li>同じ値や式は 2 か所に書かず、決まりの置き場所を 1 か所にしました。計算は純関数にして、画面や保存とは切り離しています。こうしておくと、AI が別々のセッションで書いても食い違いが起きにくくなります。</li>
+<li>お金の出入りは、必ず 1 つの入口（台帳の関数）を通るようにしました。毎月の現金と決算が必ず合うことも、自動で確かめています。</li>
+<li>乱数の種とプレイヤーの手が同じなら、結果も必ず同じになるように作りました。これが、変更前後を比べるテストと、通信対戦の同期の両方を支えています。</li>
+<li>安全のための決まりは、人の注意ではなく仕組みで守るようにしました。CSP（Content Security Policy）でインラインのスクリプトを禁止し、明暗 2 つのテーマの配色は、主な画面とモーダルごとに読みやすさ（WCAG のコントラスト）を自動で測っています。</li>
+<li>守るべきものも検査で守っています。著作物である過去問はリポジトリに入れず、CI はダミーの問題で回します。データを消す検査が実機に向いていたら止まる仕組みも、すべての検査に入れました。</li>
+</ul>
+
+<h2 id="hours">人はどれくらい時間をかけた？</h2>
+<p class="answer">人がかけた時間は記録していなかったので、2 つの方法で見積もりました。会話の記録からは約 140 時間、コミットの時刻からは約 440 時間（1 か月 160 時間とすると 0.9〜2.7 人月）です。</p>
+<ul>
+<li><strong>会話の記録から見ると、約 140 時間</strong>です。会話の記録が残っている 22 日では、人が AI とやりとりしていた時間は 1 日あたり約 1.8 時間でした。これを、コミットのあった 79 日に当てはめました。</li>
+<li><strong>コミットの時刻から見ると、約 440 時間</strong>です。コミットの間隔が 2 時間以内なら同じ作業の続きとみなして 151 のまとまりに分け、それぞれに準備の 30 分を足しました。AI だけが動いていた時間も含むので、人の時間としては多めに出ます。</li>
+</ul>
+<p>どちらも、人が実際に働いた時間を測ったものではありません。参考までに、多めに出る 440 時間で割ると、人の 1 時間あたり、本番コードが約 190 行増え、PR が約 2.7 本マージされ、テストの記述が約 23 件増えた計算になります。コミットの約 3 割は夜 22 時〜翌 2 時で、本業の外の時間に進めていました。</p>
+
+<h2 id="why">なぜ速く作れた？ 7 つの仕組み</h2>
+<p class="answer">速く作れたのは、AI にコードを書かせたからというより、AI が自分で確かめ、失敗を決まりに変えていける仕組みを先に作ったからです。</p>
+<ol class="cards">
+<li><strong>決まりごとは 1 つの文書に</strong><span>Claude Code と Codex が同じ決まりの文書を読むので、どのセッションでも同じ前提で書けます</span></li>
+<li><strong>「これを触ったら、この確認」の早見表</strong><span>変更の種類ごとに回す確認を表にしました。AI が自分で確かめてから PR を出せます</span></li>
+<li><strong>失敗から決まりを足す</strong><span>起きた事故を 13 項の決まりにし、同じ失敗をもう一度起こしたら気づけるテストも足しました</span></li>
+<li><strong>人は決めることと確かめることに集中</strong><span>決めたことを D-1〜D-160 として記録し、判断待ちを 1 か所にまとめました。検査の設計と実機での試遊も人が受け持ちます</span></li>
+<li><strong>セッションをまたぐ引き継ぎ</strong><span>引き継ぎの文書と掲示板があるので、AI の記憶が途切れても作業が続きます</span></li>
+<li><strong>役割分担と、お互いのレビュー</strong><span>数字や判定は Claude Code、画面は Codex が担当し、PR ごとに別の AI がレビューします</span></li>
+<li><strong>AI による製品の評価</strong><span>初めて遊ぶ人・ひとりで遊ぶ人・勉強する人・長く遊ぶ人など 6 つの目線で、遊び手としての指摘をたくさん出してもらいました</span></li>
 </ol>
 
-<h2>よくある質問</h2>
-<details><summary>人と AI の共同開発は、従来の開発と比べてどれくらい効率的だったか</summary>
-<p>同じ規模を COCOMO II の標準値で見積もると約 400 人月・約 25 か月・平均 16 人。実際は人 1 人の推定 1.3〜3.0 人月で、工数で 130〜300 倍、控えめな仮定でも 15 倍以上の差になる。</p></details>
-<details><summary>人は何をして、AI は何をしたか</summary>
-<p>人は何を作るかの決定・実機での試遊・優先順位づけ。コードの記述・テスト・検査・記録・レビューは AI が担った。</p></details>
-<details><summary>数字はどうやって測ったか</summary>
-<p>git 履歴・GitHub の PR と Issue・AI ツールのローカル記録から集計した。人の時間は推定で、上限と下限の 2 通りで幅を持たせている。</p></details>
-
-<h2>出典と測り方</h2>
+<h2 id="adopt">組織に取り入れるときのポイント</h2>
+<p class="answer">この進め方を組織に取り入れるときのポイントは 3 つです。AI の出力を確かめる基準を先に作ること、人の仕事を「決める・確かめる」に寄せること、失敗を手順とテストに変えていくこと。ソフトウェア開発に限らず、ふだんの業務にも同じ形で当てはめられます。</p>
+<div class="table-wrap"><table>
+<caption>この開発でのやり方と、業務に取り入れるときのやり方</caption>
+<tr><th>ポイント</th><th>この開発では</th><th>業務に取り入れるなら</th></tr>
+<tr><td><strong>確かめる仕組みを先に作る</strong></td><td>テストと確認のコードを本番より多く書かせ、AI が自分で確かめてから PR を出すようにしました</td><td>AI の出力をどう確かめるか、何と突き合わせるかを、使い始める前に決めておきます</td></tr>
+<tr><td><strong>人は決める・確かめるに寄せる</strong></td><td>決めたことを D-1〜D-160 として記録し、判断待ちを 1 か所に集めて、人が優先順位と進め方を決めました</td><td>誰が何を決めるか、決めたことをどこに残すかを先に決め、作業そのものは AI に任せます</td></tr>
+<tr><td><strong>失敗を決まりに変える</strong></td><td>起きた事故を 13 項の決まりにし、同じ失敗に気づけるテストを足しました</td><td>AI の間違いを手順書や指示文に書き足します。AI は毎回それを読むので、同じ間違いが減っていきます</td></tr>
+</table></div>
+<p>たとえば月次報告なら、AI に下書きを作ってもらう前に、売上や費用をどの表と突き合わせるかを決めておきます。担当者が元の数字と照らし合わせ、責任者が提出を承認します。集計の漏れが見つかったら、次の回の確認項目と AI への指示に書き足します。</p>
+<div class="cta" id="contact">
+<h3>AI の導入・活用、組織の生産性向上、BPR のご相談はこちら</h3>
+<p>MBA-GAME の開発で試した「人が決め、AI が書いて確かめる」やり方は、ソフトウェア開発だけでなく、ふだんの業務の進め方にも生かせます。つじラボでは、この開発で得た AI の知見と、事業会社で培ってきた BPR の経験を合わせて、次のようなお手伝いをしています。</p>
 <ul>
-<li>集計対象：MBA-GAME の非公開リポジトリ（2026-12-19 時点の main）の git 履歴・GitHub の PR と Issue、Claude Code と Codex のローカル記録</li>
-<li>見積式：<a href="https://student.cs.uwaterloo.ca/~cs430/CII_modelman2000.0.pdf">COCOMO II Model Definition Manual 2000.0</a>（A=2.94、B=0.91、尺度因子の合計 18.97 の標準値）</li>
-<li>生産性 1,000〜2,000 行/人月は推測による仮定</li>
-<li>2 月の最初のコミットの時点で 14,560 行あり、それ以前に手元で作った時間は数えていない。過去問のデータは著作物のためリポジトリに含めず、行数にも入れていない</li>
+<li><strong>AI エージェントと、速く確かに作る</strong>：AI エージェントとの協働を仕組みにして、アプリや業務ツールを品質を保ったまま速く作ります。開発チームへの仕組みづくりもお手伝いします。</li>
+<li><strong>AI の知見を生かした BPR</strong>：どの業務に AI を使い、何を人が決め、AI の出力をどう確かめるか。そこから業務の流れを一緒に組み直します。</li>
+<li><strong>生産性を上げ、続く形にする</strong>：人と AI の役割分担、確かめる基準、決めたことや失敗の記録を仕組みにして、改善が積み上がっていく組織づくりをお手伝いします。</li>
 </ul>
+<p>メールには、①見直したい業務、②いま時間がかかっていることや困っていること、③相談したいことを、分かる範囲でお書きください。たとえば「月次報告の集計に時間がかかっている。AI に任せるところと、人が確かめるところを整理したい」といった内容で大丈夫です。</p>
+<a class="btn" href="mailto:support@tsujilab.ai?subject=%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>MBA-GAME の開発で、1 人と AI は 3〜4 か月にどれくらい作ったのですか？</summary>
+<p>2026 年 8 月 30 日と 12 月 19 日の main を比べると、MBA-GAME の本番コードは約 3 万行から約 11.4 万行に増えました（約 8.4 万行の増加）。テストの記述（it・test の数）は 1,120 件から 11,310 件に、確認用のスクリプトは 11 本から 204 本に、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。9 月 1 日〜12 月 19 日にマージした PR は 1,196 本です。</p></details>
+<details><summary>MBA-GAME の開発で、辻大夢と 3 つの AI はそれぞれ何を担当したのですか？</summary>
+<p>辻大夢は、何を作るかを決めること（決めたことの記録 D-1〜D-160）、優先順位づけ、AI に渡す決まりと確認の手順の設計、実機での試遊、素材の利用条件の判断を受け持ちました。Claude Code は経営の計算・判定・データと確認用のスクリプト、Codex は画面・絵・PR ごとの自動レビュー、Gemini は人物の動きの動画と BGM を担当しました。</p></details>
+<details><summary>MBA-GAME では、Gemini を何に使ったのですか？</summary>
+<p>社員の動きと BGM に使いました。Gemini で人物が歩く・座る・飲むなどの動画を作り、Python と ffmpeg で作った専用の道具で、ゲームの部品（PNG の絵と JSON の座標）に作り直しています。歩きの動画は 1 周期を見つけて 12 コマを等間隔に切り出し、設備を使う動作は動いている区間を見つけて 1 秒 12 コマで切り出しました。こうして、社員 11 人の斜めの歩き 22 本、業界ごとの服装の歩き 24 本、設備を使う動作 6 種類ができました。BGM 5 曲も Gemini で作っています。</p></details>
+<details><summary>MBA-GAME は、どんな技術で作られているのですか？</summary>
+<p>TypeScript（strict）・Vite 8・Lit 3 で作っています。保存は LocalForage（IndexedDB）に、Zod によるデータの形の確認とチェックサムを組み合わせ、オフラインは Service Worker、Android は Capacitor 9 です。2 人対戦は WebSocket を使い、サーバーはゲームの計算をしません。2 台の端末が同じ乱数の種と手から 1 週間分を計算し、サーバーは週ごとに状態のハッシュを比べます。確認には Vitest（テストのファイル 1,073 本）と、Chrome DevTools Protocol で headless Chrome や Android 実機の WebView を操作するスクリプト（204 本のうち約 140 本）を使い、CI は GitHub Actions と CodeQL です。</p></details>
+<details><summary>MBA-GAME の開発で、人がかけた時間はどうやって見積もったのですか？</summary>
+<p>作業時間の記録がなかったので、2 つの方法で見積もりました。会話の記録が残っている 22 日の平均（1 日約 1.8 時間）を、コミットのあった 79 日に当てはめると約 140 時間です。コミットの時刻を、間隔 2 時間以内なら 1 つの作業として 151 のまとまりに分け、それぞれに準備の 30 分を足すと約 440 時間になります。後者には、AI だけが動いていた時間も含まれています。</p></details>
+<details><summary>最初のコミットは 2026 年 2 月なのに、なぜ MBA-GAME の開発期間を「3〜4 か月」としているのですか？</summary>
+<p>8 月までは、経営ゲームの部分を少しずつ進めていた程度だったからです。PR とレビューの流れで本格的に作り始めた 9 月 1 日から 12 月 19 日までに、全コミットの約 9 割（1,346 件中 1,194 件）が入っていて、PR もすべてこの期間にあります。そのため、ここを本格的に作った期間としました。</p></details>
+<details><summary>MBA-GAME の開発は、従来の開発と比べて何倍速いのですか？</summary>
+<p>あえて 1 つの倍率は出していません。行数から工数を出す見積もりの式は、2000 年前後の業務システムをもとに作られています。AI が書くコードは行数が増えやすいので、倍率が実態より大きく出てしまいがちです。代わりに、作った量と人がかけた時間をそのまま載せて、読んだ方が自分のチームの記録と比べられるようにしました。</p></details>
+<details><summary>MBA-GAME では、AI が書いたコードの品質をどう確かめたのですか？</summary>
+<p>4 段階で確かめました。まず AI が、変更の種類ごとに決めた確認を回してから PR を出します（テストのコードは約 17.6 万行で、本番の約 11.4 万行より多いです）。次に、Chrome DevTools Protocol で実際のブラウザや Android 実機を操作するスクリプトが、画面の流れ・配色・お金の計算・オフラインでの動きを確かめます。CI では型・ビルド・テストを回し、Codex のレビューが終わって指摘が残っていないと main に取り込めないようにしました。最後に人が Pixel と Xperia の実機で遊んで確かめ、見つかった不具合は決まりと、同じ失敗に気づけるテストに書き足しました。</p></details>
+<details><summary>MBA-GAME の進め方を、自社の業務に取り入れることはできますか？</summary>
+<p>できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。つじラボ（support@tsujilab.ai）では、この知見と、事業会社で培ってきた BPR の経験を合わせて、AI の導入・活用、業務の見直し、組織の生産性向上のご相談をお受けしています。</p></details>
+
+<h2 id="sources">測り方と出典</h2>
+<ul>
+<li><strong>もとにしたもの</strong>：MBA-GAME の非公開リポジトリの git の履歴（main）、GitHub の PR と Issue、Claude Code と Codex の手元の記録です。</li>
+<li><strong>期間</strong>：比べた 2 つの時点は、2026-08-30 と 2026-12-19 の main です。コミット・PR・作業時間は 2026-09-01〜12-19（110 日、うちコミットのあった日は 79 日）で数えました。</li>
+<li><strong>本番コード</strong>：<code>src/</code> と <code>server/</code> にある TypeScript から、テストのファイルを除き、空行以外の行を数えました（コメントを含みます）。</li>
+<li><strong>テストの記述</strong>：テストのファイルにある <code>it(</code>・<code>test(</code> の数です。実際に実行して数えた件数とは少しずれます。</li>
+<li><strong>確認用のスクリプト</strong>：<code>scripts/</code> にあるスクリプト（テストを除く）の本数です。<strong>文書</strong>は Markdown の文字数です。</li>
+<li><strong>ブラウザを操作する確認</strong>：確認用のスクリプトのうち、Chrome DevTools Protocol を使う記述があるものを数えた目安です（204 本中 約 140 本）。</li>
+<li><strong>関わる変更の件数</strong>：コミットの件名に、実機・Android・対戦・docs などの語が入っているものを数えた目安です。</li>
+<li>過去問のデータは著作物なのでリポジトリに入れておらず、どの数字にも含めていません。</li>
+</ul>
+
+<h2 id="author">著者について</h2>
+<div class="author">
+<img src="/assets/brand/logo-round.png" alt="つじラボのロゴ" width="88" height="88">
+<div>
+<h3>辻大夢（Taimu Tsuji）</h3>
+<p class="role">Founder, つじラボ（Tsuji Lab）</p>
+<p>AI エージェントとの協働を仕組みにした開発と、事業会社で培ってきた BPR の経験を生かした業務の見直し・生産性向上に取り組んでいます。MBA-GAME の開発に関わった人間は辻 1 人で、仕様と優先順位を決め、AI が従う決まりと確認の手順を設計し、実機で遊んで確かめました。コードやテストを書くこと、自動の確認、PR のレビュー、記録は AI が受け持ちました。</p>
+<p>この開発で発揮した力</p>
+<ul>
+<li><strong>開発のマネジメントと AI 活用</strong>：仕様と優先順位を決め、Claude Code・Codex・Gemini の担当を分けました。共通の決まり、決めたことの記録、引き継ぎ、変更ごとのお互いのレビューで、9 月から 12 月までに PR 1,196 本を回しました。</li>
+<li><strong>品質保証</strong>：変更の種類ごとに回す確認を整理し、レビューが終わったことを CI の必須チェックに組み込みました。実機でも遊んで確かめ、起きた不具合は、再発を防ぐ決まりとテストに変えました。</li>
+<li><strong>アーキテクチャ</strong>：オフラインで遊べるひとり用モード、Capacitor の Android アプリ、状態のハッシュを照らし合わせて同期を確かめる 2 人対戦を、1 つのコードで成り立たせました。</li>
+<li><strong>生成 AI の素材づくりの仕組み化</strong>：Gemini の動画を、使えないものをはじく道具でゲームの部品に変えました。素材の利用条件も自分で確かめて判断しています。</li>
+<li><strong>企画</strong>：経営学と資格試験の勉強を、ゲームの仕組みに結びつけました。</li>
+</ul>
+<a class="btn" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">辻大夢の LinkedIn プロフィール</a>
+<a class="btn ghost" href="mailto:support@tsujilab.ai">メールで連絡する</a>
+</div>
+</div>
 
 <section class="en" id="english" lang="en">
 <h2>English summary</h2>
-<p><strong>One person and AI built a mobile management-learning game in 10 months.</strong> Working with Claude Code and Codex, a single developer shipped about 111,000 lines of production TypeScript, 10,892 automated tests and 1,187 merged pull requests between February and December 2026. A standard COCOMO II estimate for the same size (87 KSLOC, comments and blank lines excluded) is about 400 person-months, 25 months and a team of 16. The human effort was an estimated 200–480 hours (1.3–3.0 person-months): over 15× more efficient on conservative assumptions, and 130–300× against the nominal estimate.</p>
-<ul>
-<li>Period: 2026-02-18 to 2026-12-19 (304 days, 112 active days); 81% of the 1,336 commits landed in October–December.</li>
-<li>Verification code outweighs product code: 170k lines of tests plus 35k lines of check scripts, about 1.8× the production code.</li>
-<li>AI activity on record (partial, older logs expired): Claude Code 114 hours of session time plus 650 sub-agent runs; Codex 1,059 threads and 313 hours of processing time.</li>
-<li>What made it work: a single source of rules shared by both AIs, an index of which checks to run for each kind of change, incident-driven rules backed by tests, a decision log (D-1 to D-160) so the human only decides, hand-off notes across sessions, a division of labour with cross-review, and AI-run product evaluations.</li>
-<li>Caveats: AI-written code tends to be longer, COCOMO was calibrated on business systems around 2000, and the human hours are estimated, not tracked.</li>
+<ul class="tldr">
+<li>Taimu Tsuji (Tsuji Lab) worked with three AIs — Claude Code, Codex and Gemini — for about three to four months, from September to December 2026, and grew the production code of MBA-GAME, a mobile management-learning game, <strong>from about 30,000 to about 114,000 lines</strong> of TypeScript.</li>
+<li>From 1 September to 19 December 2026, <strong>1,196 pull requests (about 11 a day)</strong> were merged. Between the main branch on 30 August and on 19 December, the count of <code>it(</code>/<code>test(</code> declarations in test files rose from 1,120 to <strong>11,310</strong>, scripts in <code>scripts/</code> from 11 to 204, and documentation from about 130,000 to about 1.17 million characters; two-player online matches and an Android app were added.</li>
+<li>The only human developer was Taimu Tsuji, who set specs and priorities, designed the rules and checks the AIs follow, and play-tested on devices; the AIs wrote code and tests, ran checks, reviewed pull requests and kept records. Human time was not logged: two estimates give <strong>about 140 hours</strong> (from conversation logs) and <strong>about 440 hours</strong> (from commit timing, which also includes time when only AIs were running).</li>
 </ul>
+<p><strong>The game.</strong> MBA-GAME combines a business simulation (found a company, hire, build products, aim for an IPO) with exam practice for Japan's SME management consultant certification. Solo play needs no connection.</p>
+<p><strong>Why three to four months.</strong> The first commit was in February, but about 90% of all commits (1,194 of 1,346) and every pull request fall between 1 September and 19 December, when work moved to a pull-request-and-review flow.</p>
+<p><strong>Who did what.</strong> Claude Code handled game logic, money flows and check tooling; Codex handled UI, artwork (OpenAI image generation) and automated reviews; Gemini generated motion videos that Python/ffmpeg tools turned into sprite sheets — for walks, one gait cycle is detected and sampled into 12 frames; for facility actions, the moving segment is cut at 12 fps — giving 22 diagonal walks for 11 staff, 24 outfit variants and 6 facility actions, plus five BGM tracks. The human decided priorities, play-tested on Pixel and Xperia devices and judged asset licences.</p>
+<p><strong>Tech stack.</strong> TypeScript (strict), Vite 8, Lit 3, LocalForage + Zod + checksums for saves, a service worker for fully offline solo play, Capacitor 9 for Android, and WebSocket two-player matches in which the server never simulates the game: both clients compute each week from the same seed and moves, and the server compares per-week state hashes (replay on mismatch, stop on a second mismatch), with a Node server and a Cloudflare Workers (Durable Objects) prototype. Quality gates: Vitest (1,073 test files, golden and invariant suites, long auto-play balance runs); about 140 of the 204 scripts drive headless Chrome — and real Android WebViews — through the Chrome DevTools Protocol; CSP; automated WCAG contrast audits; CodeQL; and a required CI check that blocks merging to main until the Codex review has finished with no unresolved findings.</p>
+<p><strong>How it worked.</strong> Seven mechanisms made it repeatable: one shared rulebook for Claude Code and Codex, an index of checks to run per kind of change, incident-driven rules backed by tests, a decision log (D-1 to D-160), hand-off notes across sessions, division of labour with cross-review, and AI-run product evaluations.</p>
+<p><strong>Bringing it into an organisation.</strong> Build the checks before asking AI to write; move people's work towards deciding and confirming; turn every failure into a written rule and a test. The same three points apply to business processes, not only to software. Combining this AI know-how with BPR experience gained at operating companies, Tsuji Lab helps organisations build quickly with AI agents, redesign workflows and raise productivity.</p>
+<p><strong>Why no "N× faster" figure.</strong> Classic estimation formulas were calibrated on business systems around 2000 and count lines, which AI tends to inflate, so we publish measured counts and hours instead and let readers compare with their own teams.</p>
+<p>Author: Taimu Tsuji, Founder of Tsuji Lab — <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
 </section>
 </article>
 </main>
-<footer class="site">
-<p>つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）· <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
-</footer>
+
+<footer class="site-footer"><div class="wrap">
+<p class="links"><a href="/">つじラボ トップ</a><a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>© 2026 つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）</p>
+</div></footer>
 </body>
 </html>
