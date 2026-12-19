@@ -1,0 +1,13 @@
+# つじラボ (Tsuji Lab)
+
+> つじラボは辻大夢（Taimu Tsuji）の個人事業。人と AI の共同開発と、企業の AI 導入を扱う。ここには実績の一次情報（数字・測り方・出典）を置く。
+> Tsuji Lab is the sole proprietorship of Taimu Tsuji, focused on human–AI co-development and applied AI adoption. This site hosts primary data (figures, methods, sources) for our work.
+
+## Reports
+
+- [1 人と AI で 10 か月：MBA-GAME の開発実績を数字で見る](https://tsujilab.ai/reports/mba-game-ai-codev/): 1 人と AI（Claude Code・Codex）で本番コード約 11 万行・テスト 10,892 件・PR 1,187 本。COCOMO II 標準見積 約 400 人月に対し人の工数は推定 1.3〜3.0 人月。日本語本文＋英語要約。
+
+## Contact
+
+- support@tsujilab.ai
+- https://github.com/tsujilab-ai
