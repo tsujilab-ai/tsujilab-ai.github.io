@@ -3,7 +3,7 @@
 #   python src/build.py            … リポのルート（index.html・reports/<slug>/index.html）を書き換える
 #   python src/build.py <フォルダ>  … 確認用に別のフォルダへ書き出す
 # 書き方・デザイン・公開前の確認は AGENTS.md に従う。出力の HTML は直接直さず、元ファイルを直して作り直す。
-import json, math, pathlib, sys, html
+import json, math, pathlib, re, sys, html
 
 HERE = pathlib.Path(__file__).parent
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent
@@ -132,6 +132,17 @@ def flow():
     p.append(f'<text class="m" x="{nw/2}" y="{H-12}" text-anchor="middle" font-size="12">気づいたことは次の決定へ（D-1〜D-160）</text></svg>')
     return "\n".join(p)
 
+# ---- アクセス計測（Cloudflare Web Analytics） ----
+# 全ページの </body> の直前に、ここで 1 か所だけ差し込む（ページの元には書かない）。
+# トークンは Cloudflare のダッシュボード「Web Analytics → tsujilab.ai → Manage site」の JS スニペットにある値。
+# ページに載る公開の値で、秘密ではない。
+CF_BEACON_TOKEN = "f842d9810fe74f4cbd34336f780a7ed0"
+assert re.fullmatch(r"[0-9a-f]{32}", CF_BEACON_TOKEN), "CF_BEACON_TOKEN に Cloudflare Web Analytics のトークン（32 桁）を入れる"
+BEACON = ("<!-- Cloudflare Web Analytics -->"
+          "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+          f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>"
+          "<!-- End Cloudflare Web Analytics -->")
+
 # ---- 組み立て ----
 def render(src, faq, extra):
     t = (HERE / src).read_text(encoding="utf-8")
@@ -140,7 +151,9 @@ def render(src, faq, extra):
     assert "{{" not in t, f"{src}: 差し込み漏れ"
     for block in t.split('<script type="application/ld+json">')[1:]:
         json.loads(block.split("</script>")[0])  # JSON-LD が壊れていたらここで止まる
-    return t
+    assert "cloudflareinsights" not in t, f"{src}: 計測タグは build.py が入れる。元には書かない"
+    assert t.count("</body>") == 1, f"{src}: </body> がちょうど 1 つでない"
+    return t.replace("</body>", BEACON + "\n</body>")
 
 # ページの一覧。レポートを足すときはここに 1 行足す（あわせて sitemap.xml・llms.txt・トップの「実績とレポート」にも）
 PAGES = [
@@ -153,3 +166,10 @@ for src, dest, faq, extra in PAGES:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render(src, faq, extra), encoding="utf-8", newline="\n")
     print("built", path)
+
+# 入れ漏れの確認: 書き出し先の HTML（src/ と .git/ を除く）がすべて計測タグを持つこと。
+# PAGES を通さずに手で置いたページがあると、ここで止まる。
+missing = [str(p.relative_to(out)) for p in out.rglob("*.html")
+           if not {"src", ".git"} & set(p.relative_to(out).parts)
+           and BEACON not in p.read_text(encoding="utf-8")]
+assert not missing, f"計測タグが無いページ: {missing}（PAGES に足して build.py で作る）"
