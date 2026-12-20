@@ -18,6 +18,8 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 作り直す: リポのルートで `python src/build.py`（確認用に別の場所へ出すなら `python src/build.py <フォルダ>`）。
 差し込み漏れ（`{{…}}` が残る）と JSON-LD の書き損じは、ビルドが止めます。
 
+アクセス計測（Cloudflare Web Analytics）のタグは、`src/build.py` が全ページの `</body>` の直前に入れます。ページの元には書きません。`PAGES` を通さずに置いた HTML でタグが無いものがあると、ビルドが止めます。
+
 ### レポートを足すとき
 
 1. `src/reports/<slug>.src.html` を、今あるレポートを写して作る（`<slug>` は英小文字とハイフン）
