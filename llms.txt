@@ -9,6 +9,8 @@
 - [MBA-GAME の使った技術](https://tsujilab.ai/reports/mba-game-ai-codev/#tech)
 - [MBA-GAME の測り方と出典](https://tsujilab.ai/reports/mba-game-ai-codev/#sources)
 - [MBA-GAME の英語要約](https://tsujilab.ai/reports/mba-game-ai-codev/#english)
+- [AI が書いた検査ツールを自分の 26 リポにかけたら、直すべきはツール自身だった](https://tsujilab.ai/reports/code-validator-self-check/): 公開ツール code-validator を、著者個人の 26 リポジトリ・3,569 ファイルにかけた記録です（2026 年 12 月 25 日に測定）。20 個のルールで見つかる範囲で、本物の脆弱性は 0 件でした。ツール自身の不具合を直すと、セキュリティの指摘は 37 件から 15 件に減りました。誤検知の内訳、直し方、業務で AI の確認ツールを使い始める前に試すことも載せています。日本語の本文＋英語の要約＋FAQ。
+- [16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話](https://tsujilab.ai/reports/japan-disaster-alert/): 訪日客と日本で暮らす外国人に向けた、非公式の無料 Web アプリ Japan Disaster Alert の開発記録です。情報を取れないときに「警報なし」と見せない設計、現在地を約 1 km に丸めて送る仕組み、まだできていないこと（母語話者による訳の確認など）を載せています。避難指示と避難所の開設状況は扱っていません。日本語の本文＋英語の要約＋FAQ。
 
 ## Services
 

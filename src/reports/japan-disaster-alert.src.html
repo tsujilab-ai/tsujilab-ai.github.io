@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話｜つじラボ</title>
+<meta name="description" content="訪日客と日本で暮らす外国人に向けた 16 言語の防災 Web アプリ Japan Disaster Alert の開発記録です。情報を取れないときに「警報なし」と見せず「確認できません」と出す設計と、現在地を約 1 km に丸めて送る仕組みを紹介します。公式の防災サービスではありません。">
+<link rel="canonical" href="https://tsujilab.ai/reports/japan-disaster-alert/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="theme-color" content="#e86f22">
+<meta name="author" content="辻大夢（Taimu Tsuji）">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="つじラボ / Tsuji Lab">
+<meta property="og:title" content="16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話">
+<meta property="og:description" content="情報を取れないときに「警報なし」と見せない。正確な現在地をサーバーに送らない。16 言語の防災 Web アプリの設計と、まだできていないことをまとめました。">
+<meta property="og:url" content="https://tsujilab.ai/reports/japan-disaster-alert/">
+<meta property="og:image" content="https://tsujilab.ai/reports/japan-disaster-alert/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tsujilab.ai/#org",
+      "name": "つじラボ",
+      "alternateName": "Tsuji Lab",
+      "url": "https://tsujilab.ai/",
+      "logo": "https://tsujilab.ai/assets/brand/logo-square-white.png",
+      "email": "support@tsujilab.ai",
+      "founder": { "@id": "https://tsujilab.ai/#taimu" },
+      "sameAs": ["https://github.com/tsujilab-ai"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tsujilab.ai/#taimu",
+      "name": "辻大夢",
+      "alternateName": "Taimu Tsuji",
+      "jobTitle": "Founder, Tsuji Lab",
+      "worksFor": { "@id": "https://tsujilab.ai/#org" },
+      "url": "https://tsujilab.ai/",
+      "knowsAbout": ["AI-assisted software development", "Multi-agent development workflows", "Claude Code", "Codex", "Gemini", "Applied AI adoption", "Business process reengineering", "Business management"],
+      "sameAs": ["https://www.linkedin.com/in/taimu-tsuji-841902393/", "https://github.com/TTMK7777"]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://tsujilab.ai/reports/japan-disaster-alert/#article",
+      "headline": "16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話",
+      "abstract": "訪日客と日本で暮らす外国人に向けた 16 言語の防災 Web アプリ Japan Disaster Alert の開発記録です。情報を取れないときに「警報なし」と見せず「確認できません」と出す設計と、現在地を約 1 km に丸めて送る仕組みを紹介します。公式の防災サービスではありません。",
+      "isPartOf": {
+        "@id": "https://tsujilab.ai/#site"
+      },
+      "inLanguage": [
+        "ja",
+        "en"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "image": "https://tsujilab.ai/reports/japan-disaster-alert/og.png",
+      "author": {
+        "@id": "https://tsujilab.ai/#taimu"
+      },
+      "publisher": {
+        "@id": "https://tsujilab.ai/#org"
+      },
+      "mainEntityOfPage": "https://tsujilab.ai/reports/japan-disaster-alert/",
+      "about": [
+        {
+          "@type": "WebApplication",
+          "name": "Japan Disaster Alert",
+          "url": "https://disaster-web-426030167933.asia-northeast1.run.app/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web browser",
+          "description": "日本の地震・警報・避難場所の情報を 16 言語で表示する、非公式の無料 Web アプリです。",
+          "author": {
+            "@id": "https://tsujilab.ai/#taimu"
+          }
+        },
+        "disaster information",
+        "multilingual design",
+        "location privacy",
+        "inbound tourism"
+      ],
+      "keywords": "Japan Disaster Alert, 防災アプリ, 多言語, 訪日外国人, やさしい日本語, 位置情報, プライバシー, Next.js, FastAPI, PWA"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tsujilab.ai/reports/japan-disaster-alert/#faq",
+      "mainEntity": [
+{{FAQ_LD}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/brand/logo-horizontal.png" alt="つじラボ Tsuji Lab" width="97" height="40"></a>
+<nav><a href="#app">アプリ</a><a href="#unknown">見せ方</a><a href="#privacy">現在地</a><a href="#faq">FAQ</a><a href="#english">English</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="kicker">REPORT · 2026-12-25</span>
+<h1>16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話</h1>
+<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-25 · <a href="#english">English summary</a></p>
+<section class="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">要約</h2>
+<ul>
+<li>つじラボは、日本を訪れた人や日本で暮らす外国人に向けて、地震・警報・避難所の情報を <strong>16 言語</strong>で見られる Web アプリ「Japan Disaster Alert」を作りました。ブラウザで開けば、そのまま使えます。</li>
+<li>以前は、気象庁などからデータを取れないと「警報なし」と出ることがありました。いまは<strong>「確認できません」</strong>と出して、公式ページへのリンクを添えています。</li>
+<li>避難所を探すときにサーバーへ送る現在地は、<strong>約 1 km の粗さに丸めています</strong>。公開した日に見つけて、その日のうちに直したところです。</li>
+</ul>
+</section>
+<div class="kpis">
+<div class="kpi"><div class="v">16<small> 言語</small></div><div class="k">やさしい日本語を含む表示言語</div></div>
+<div class="kpi"><div class="v">115,674<small> か所</small></div><div class="k">検索できる避難場所（国土地理院のデータ）</div></div>
+<div class="kpi"><div class="v">3,663<small> 件</small></div><div class="k">自動テスト（2026-12-23 時点）</div></div>
+<div class="kpi"><div class="v">約 1<small> km</small></div><div class="k">サーバーに送る現在地の粗さ</div></div>
+</div>
+</div></div>
+
+<main class="wrap">
+<article>
+<p class="note"><strong>このアプリは公式の防災サービスではありません。</strong>気象庁などが出した情報を中継する、個人開発のアプリです。災害のときは、気象庁とお住まい・滞在先の市町村の発表に従ってください。避難指示と、避難所が開いているかどうかは扱っていません。</p>
+<nav class="audience" aria-label="読む人別の入口">
+<a href="#app"><strong>訪日客・外国人と接する方へ</strong><span>どんなアプリか、何ができて何ができないか</span></a>
+<a href="#adopt"><strong>AI 導入の担当者の方へ</strong><span>自動の処理が失敗した日に、何が届くか</span></a>
+<a href="#unknown"><strong>開発者の方へ</strong><span>取得に失敗したときの見せ方と、位置情報の扱い</span></a>
+<a href="#author"><strong>キャリアエージェント・採用担当の方へ</strong><span>著者が受け持ったことと、連絡先</span></a>
+</nav>
+
+<h2 id="app">Japan Disaster Alert はどんなアプリ？</h2>
+<p class="answer">Japan Disaster Alert は、地震・気象警報・津波・噴火の情報と近くの避難場所を、16 言語で確かめられる無料の Web アプリです。</p>
+<div class="shots">
+<figure><img src="img/quakes.jpg" alt="地震の一覧画面。英語で震源、震度、深さ、マグニチュード、津波の有無を表示" width="448" height="952" loading="lazy"><figcaption>地震：震度を体感の言葉でも説明</figcaption></figure>
+<figure><img src="img/shelters.jpg" alt="避難所の画面。東京駅の周辺の地図に避難場所を表示" width="448" height="952" loading="lazy"><figcaption>避難所：災害の種類で絞り込み（位置は東京駅に設定）</figcaption></figure>
+<figure><img src="img/phrases.jpg" alt="会話カードの画面。緊急、けが、持病、アレルギーなどの話題を英語と日本語で並べて表示" width="448" height="952" loading="lazy"><figcaption>会話：スタッフに見せるカード</figcaption></figure>
+<figure><img src="img/unconfirmed.jpg" alt="情報を取得できないときの画面。津波情報と特別警報を確認できないことを黄色い帯で表示" width="448" height="952" loading="lazy"><figcaption>取得できないとき：「確認できない」と表示</figcaption></figure>
+</div>
+<p class="note">公開中のアプリを 2026-12-25 に英語表示で撮りました。4 枚目は、撮影のためにデータの通信を止めた状態です。</p>
+<p>地震の情報は P2P 地震情報、警報は気象庁、避難場所は国土地理院のデータを使っています。宿や避難所のスタッフに画面を見せて伝える会話カードも、40 の文を 16 言語で用意しました。</p>
+<p><a class="btn" href="https://disaster-web-426030167933.asia-northeast1.run.app/">アプリを開く</a></p>
+<p class="note">費用を抑えて動かしているので、最初の表示に数秒かかることがあります。月の利用額が上限に達すると、翌月まで止まります。いざというときの頼りは、公式の情報にしてください。</p>
+
+<h2 id="why">なぜインストール不要にした？</h2>
+<p class="answer">防災アプリを旅行の前に入れておく人は少ないだろう、と考えたからです。</p>
+<p>手がかりにしたのは、2018 年の北海道胆振東部地震の直後に、札幌の観光案内所で訪日外国人旅行者 185 人に聞いた調査です（<a href="https://www.surece.co.jp/research/2491/">サーベイリサーチセンター</a>）。宿に着いたとき、避難についての説明が「なかった」と答えた人が 67.5% いました。役に立った情報の入手先は、「宿泊先の従業員」が 30.3% で 1 位です。</p>
+<p>それなら、宿の人が「これを見て」と渡せる形がよさそうです。そこで、リンクを開くだけで使える Web アプリにして、宿に貼る QR コードのポスターも作れるようにしました。同じ調査では、停電で情報が得られなかった、スマートフォンの充電などが困難だったという答えが 67.0% で最も多く、省電力の表示も付けています。</p>
+<p>もっとも、1 つの地震で 185 人に聞いた結果です。ほかの災害でも同じとは言い切れません。</p>
+
+<h2 id="unknown">情報が取れないとき、どう見せる？</h2>
+<p class="answer">Japan Disaster Alert では、警報が出ていないときと、警報を調べられなかったときで、画面の表示を変えています。</p>
+<p>以前は、通信に失敗しただけでも「警報なし」や「地震情報はありません」と出ることがありました。これを見た旅行者は、安全だと思ってしまいます。10 月に、失敗したときの表示を画面ごとに直しました。</p>
+<div class="table-wrap"><table>
+<caption>取得に失敗したときの表示の変化（2026 年 10 月に修正）</caption>
+<tr><th>場面</th><th>以前</th><th>いま</th></tr>
+<tr><td>警報を取れない</td><td>「警報なし」と出ることがありました</td><td>確認できないことを伝え、前に取れた警報は残します</td></tr>
+<tr><td>一部の地域だけ取れない</td><td>取れた分だけを出し、欠けたことが分かりませんでした</td><td>どの地域を確認できていないかを出します</td></tr>
+<tr><td>津波の情報を取れない</td><td>何も出ませんでした</td><td>「海の近くで強い揺れを感じたら高い所へ」と、気象庁へのリンクを出します</td></tr>
+<tr><td>端末に保存した古い情報を出す</td><td>いまの情報と見分けがつきませんでした</td><td>保存した情報だと分かるように、時刻を添えます</td></tr>
+</table></div>
+<p>通信をわざと失敗させて、表示を確かめるテストも足しました。上の 4 枚目の画面写真も、データの通信を止めて撮ったものです。</p>
+
+<h2 id="privacy">現在地はどう扱っている？</h2>
+<p class="answer">サーバーに送るのは、約 1 km の粗さに丸めた現在地です。避難所までの正確な距離は、端末の中で計算します。</p>
+<p>最初からこうだったわけではありません。2026 年 11 月 29 日にアプリを公開したあと、避難所の検索が正確な緯度と経度を URL に入れて送っていることに気づきました。サーバーの標準の記録には URL が残るので、使った人の居場所も残ってしまいます。その日のうちに直し、記録を見て、直すまでの間に避難所の検索が 1 件も無かったことを確かめました。</p>
+<p>この件は、公開の 9 日前に宿題としてメモしてありました。それなのに、公開する前に見返していませんでした。いまは、丸めていない位置を送るコードが混ざるとテストが落ちます。</p>
+<p>丸めると、近くの避難所が候補から漏れることがあります。大阪の中心部で試すと、100 件受け取っても、近い 50 件のうち 6 件が抜けていました。300 件に増やすと、試した全国 8 地点のすべてで 50 件がそろいました。</p>
+
+<h2 id="limits">まだできていないことは？</h2>
+<p class="answer">いちばん大きいのは訳の確認です。母語話者にも防災の専門家にも、まだ見てもらえていません。</p>
+<p>会話カードの画面には「この翻訳は確認中です」と出して、英語も並べています。それでも、いざというときに誤解される訳が残っているかもしれません。</p>
+<p>市町村の避難指示と、避難所が開いているかどうかは扱っていません。アプリの画面にもそう書いて、都道府県の公式ページへのリンクを置いています。</p>
+<p>宿や旅行者への聞き取りもこれからです。サーバーは最大 1 台の小さな構成なので、災害のときに大勢が一度に開くと、つながらなくなるおそれがあります。</p>
+<p>旅行の前に 1 つ入れておくなら、観光庁が監修する「Safety tips」のような公的なアプリをおすすめします。</p>
+
+<h2 id="adopt">業務の自動化で気をつけることは？</h2>
+<p class="answer">自動の処理が失敗した日に、どんな知らせが届くかを先に確かめておくことです。</p>
+<p>在庫の少ない商品を毎朝知らせる仕組みを考えてみます。在庫のデータを読めなかった日に「不足なし」と届いたら、担当者は発注をしません。欠品に気づくのは、棚が空になってからです。「今日は在庫を確認できませんでした」と届けば、自分で見に行けます。</p>
+<p>試し方は簡単で、データの置き場所をわざと変えて、朝の知らせを受け取ってみてください。</p>
+<p>もう 1 つ、気づいた宿題は公開や提出の前に見る確認表へ書いておくほうが安全です。このアプリでは、メモに書いただけで見返しませんでした。</p>
+<div class="cta" id="contact">
+<h3>AI の導入・活用、組織の生産性向上、BPR のご相談はこちら</h3>
+<p>つじラボでは、AI の知見と、事業会社で培ってきた BPR の経験を合わせて、業務の見直しをお手伝いしています。</p>
+<p>メールには、見直したい業務と、いま困っていることを、分かる範囲でお書きください。たとえば「毎朝の集計を自動にしたい。うまく動かなかった日に気づける形にしたい」といった内容で大丈夫です。</p>
+<a class="btn" href="mailto:support@tsujilab.ai?subject=%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a>
+</div>
+
+<h2 id="faq">よくある質問</h2>
+{{FAQ_HTML}}
+
+<h2 id="sources">測り方と出典</h2>
+<ul>
+<li><strong>もとにしたもの</strong>：Japan Disaster Alert の非公開リポジトリの記録と、公開中のアプリの動きです。</li>
+<li><strong>自動テストの件数</strong>：2026-12-23 の main で通った件数です。サーバー側 1,660 件、画面側 1,968 件、ブラウザを操作するもの 35 件を足しました。</li>
+<li><strong>言語</strong>：日本語・やさしい日本語・英語・中国語（簡体字と繁体字）・韓国語・ベトナム語・タイ語・インドネシア語・マレー語・フィリピン語・ネパール語・フランス語・ドイツ語・イタリア語・スペイン語です。2026-12-25 に、公開中のアプリで 16 言語のメニューが切り替わることを確かめました。訳の正しさを確かめたものではありません。</li>
+<li><strong>避難場所の数</strong>：アプリに入れた国土地理院のデータの件数です。最新の状況は、各市町村の案内で確かめてください。</li>
+<li><strong>現在地の粗さ</strong>：緯度と経度を小数 2 桁に丸めています（緯度の方向で約 1.1 km）。2026-12-25 に東京駅の位置で検索し、送られた値が 35.68 と 139.77 であることを確かめました。</li>
+<li><strong>情報の出どころ</strong>：<a href="https://www.jma.go.jp/">気象庁</a>、<a href="https://www.p2pquake.net/">P2P 地震情報</a>、<a href="https://www.gsi.go.jp/">国土地理院</a></li>
+<li><strong>旅行者の調査</strong>：<a href="https://www.surece.co.jp/research/2491/">北海道胆振東部地震における訪日外国人旅行者の避難行動に関する調査</a>（サーベイリサーチセンター、2018 年 9 月 8 日・9 日、185 人）</li>
+</ul>
+
+<h2 id="author">著者について</h2>
+<div class="author">
+<img src="/assets/brand/logo-round.png" alt="つじラボのロゴ" width="88" height="88">
+<div>
+<h3>辻大夢（Taimu Tsuji）</h3>
+<p class="role">Founder, つじラボ（Tsuji Lab）</p>
+<p>AI エージェントとの協働を仕組みにした開発と、事業会社で培ってきた BPR の経験を生かした業務の見直し・生産性向上に取り組んでいます。Japan Disaster Alert では、著者が誰に何を届けるか、何を扱わないか、いつ公開するかを決めました。コードとテストを書くこと、訳の用意、PR のレビューは、主に AI（Claude Code と Codex）が受け持ちました。</p>
+<a class="btn" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">辻大夢の LinkedIn プロフィール</a>
+<a class="btn ghost" href="mailto:support@tsujilab.ai">メールで連絡する</a>
+</div>
+</div>
+
+<section class="en" id="english" lang="en">
+<h2>English summary</h2>
+<ul class="tldr">
+<li>Tsuji Lab built Japan Disaster Alert, a free web app that shows earthquakes, weather warnings, tsunami and volcano information and nearby evacuation sites in <strong>16 languages</strong>, with nothing to install.</li>
+<li>It used to show "no warnings" when data could not be fetched. It now says the status <strong>cannot be confirmed</strong> and links to official sources.</li>
+<li>Exact locations are not sent to the server. Coordinates are <strong>rounded to roughly 1 km</strong>, and distances are recalculated on the device.</li>
+</ul>
+<p><strong>This is not an official service.</strong> It relays information from the Japan Meteorological Agency and other sources. In an emergency, follow the Agency and your local municipality. The app does not cover evacuation orders or whether shelters are open.</p>
+<p><strong>Why the web.</strong> In a 2018 survey of 185 visitors after the Hokkaido Eastern Iburi Earthquake, 67.5% said their accommodation gave no evacuation briefing on arrival. We assumed few travellers would install a disaster app before a trip, so the app opens from a link or QR code.</p>
+<p><strong>A privacy fix.</strong> On launch day, 29 November 2026, shelter search was found to put exact coordinates in the URL, which standard server logs keep. It was fixed the same day; logs showed no shelter searches had been made in between.</p>
+<p><strong>What is still missing.</strong> Translations have not been reviewed by native speakers or disaster specialists, no user interviews have been held, and the small server is not built for a surge of users.</p>
+<p>Author: Taimu Tsuji, Founder of Tsuji Lab — <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+</section>
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<p class="links"><a href="/">つじラボ トップ</a><a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>© 2026 つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）</p>
+</div></footer>
+</body>
+</html>
