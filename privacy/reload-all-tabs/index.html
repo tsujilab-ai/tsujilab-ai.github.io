@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reload All Tabs のプライバシーポリシー（Chrome 拡張機能）| つじラボ</title>
+<meta name="description" content="Chrome 拡張機能 Reload All Tabs は、利用者のデータを保存も送信もしません。開いているタブの URL は、設定画面などの特殊なページを見分けて更新の対象から外すためだけに、その場で読みます。">
+<link rel="canonical" href="https://tsujilab.ai/privacy/reload-all-tabs/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="theme-color" content="#e86f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="つじラボ / Tsuji Lab">
+<meta property="og:title" content="Reload All Tabs のプライバシーポリシー">
+<meta property="og:description" content="利用者のデータを保存も送信もしません。タブの URL は、特殊なページを見分けるためだけに、その場で読みます。">
+<meta property="og:url" content="https://tsujilab.ai/privacy/reload-all-tabs/">
+<meta property="og:image" content="https://tsujilab.ai/privacy/reload-all-tabs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tsujilab.ai/#org",
+      "name": "つじラボ",
+      "alternateName": "Tsuji Lab",
+      "url": "https://tsujilab.ai/",
+      "email": "support@tsujilab.ai"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tsujilab.ai/privacy/reload-all-tabs/#page",
+      "url": "https://tsujilab.ai/privacy/reload-all-tabs/",
+      "name": "Reload All Tabs のプライバシーポリシー",
+      "inLanguage": ["ja", "en"],
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "publisher": { "@id": "https://tsujilab.ai/#org" },
+      "isPartOf": { "@id": "https://tsujilab.ai/#site" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tsujilab.ai/privacy/reload-all-tabs/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Reload All Tabs は、閲覧履歴を集めますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、集めません。Reload All Tabs は、アイコンを押したときに開いているタブの URL をその場で読みますが、更新できない特殊なページを見分けるためだけに使い、保存も送信もしません。"}},
+        {"@type": "Question", "name": "Reload All Tabs は、ページの中身を読みますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、読みません。Reload All Tabs には、ページの中身を読み書きする権限がありません。"}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/brand/logo-horizontal.png" alt="つじラボ Tsuji Lab" width="97" height="40"></a>
+<nav><a href="/">トップ</a><a href="#english">English</a><a href="#contact">連絡先</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="kicker">Chrome 拡張機能</span>
+<h1>Reload All Tabs のプライバシーポリシー</h1>
+<p class="lead">つじラボの Chrome 拡張機能「Reload All Tabs」が、利用者の情報をどう扱うかをまとめました。最終更新日は 2026 年 12 月 26 日です。</p>
+<section class="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">要約</h2>
+<ul>
+<li><strong>利用者のデータを、保存も送信もしません。</strong></li>
+<li>開いているタブの URL は、更新できない特殊なページを見分けるためだけに、その場で読みます。</li>
+<li>ページの中身を読み書きする権限は持っていません。</li>
+</ul>
+</section>
+</div></div>
+
+<main class="wrap">
+<h2 id="url">どんな情報を読む？</h2>
+<p class="answer">読むのは、開いているタブの URL と、タブの番号・読み込みの状態だけです。</p>
+<p>ツールバーのアイコンを押したときに、すべてのタブの URL を読みます。ブラウザの設定画面（<code>chrome://</code> など）のような特殊なページを見分けて、更新の対象から外すためです。番号と読み込みの状態は、更新するタブを指定し、休止中のタブを飛ばすために使います。</p>
+
+<h2 id="use">読んだ情報はどうなる？</h2>
+<p class="answer">読んだ情報は、その場で判定に使うだけで、保存・送信・共有・販売をすることはありません。</p>
+<p>更新に失敗したタブがあったときだけ、そのタブの番号と URL を、お使いのブラウザの中にある開発者向けの記録（コンソール）に表示します。この表示も外部へは送りません。</p>
+<p>この拡張機能が自分から外部と通信することはありません。タブを更新すると、開いているページ自身の通信は、手で更新したときと同じように発生します。解析ツール・Cookie・第三者のサービス・アカウント登録も使っていません。</p>
+
+<h2 id="permission">なぜ「tabs」の権限が必要？</h2>
+<p class="answer">「tabs」の権限がないと、タブの URL が見えず、特殊なページを飛ばせないためです。</p>
+<p>Chrome は、この権限を「閲覧履歴の読み取り」と説明することがあります。Reload All Tabs が使うのは、上に書いた判定のためだけです。過去の閲覧履歴を開いたり、集めたりすることはありません。</p>
+
+<h2 id="change">内容が変わるときは？</h2>
+<p class="answer">扱う情報が変わるときは、このページを先に直し、最終更新日を改めます。</p>
+<p>このページは拡張機能についての説明です。このサイト（tsujilab.ai）では、アクセス数を知るために Cloudflare Web Analytics を使っています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>Reload All Tabs は、閲覧履歴を集めますか？</summary>
+<p>いいえ、集めません。Reload All Tabs は、アイコンを押したときに開いているタブの URL をその場で読みますが、更新できない特殊なページを見分けるためだけに使い、保存も送信もしません。</p></details>
+<details><summary>Reload All Tabs は、ページの中身を読みますか？</summary>
+<p>いいえ、読みません。Reload All Tabs には、ページの中身を読み書きする権限がありません。</p></details>
+
+<section class="en" id="english" lang="en">
+<h2>Privacy Policy — Reload All Tabs (English)</h2>
+<p>Last updated: 26 December 2026. Publisher: Tsuji Lab.</p>
+<ul class="tldr">
+<li><strong>Reload All Tabs does not store or transmit any user data.</strong></li>
+<li>When you click its icon, the extension reads the URLs of your open tabs, together with each tab's ID and loading state, only to skip special pages (such as browser settings) and sleeping tabs.</li>
+<li>This information is never saved, transmitted, shared or sold. If a tab fails to reload, its ID and URL are shown in your browser's local developer console only.</li>
+<li>The extension makes no network requests of its own. Reloading a tab causes that page to load as usual. There are no analytics, cookies, third-party services or accounts.</li>
+</ul>
+<p><strong>Why the "tabs" permission.</strong> Without it, the extension cannot see tab URLs and cannot skip pages that should not be reloaded. It has no permission to read or change page content.</p>
+<p><strong>Changes.</strong> If the information handled changes, this page will be updated first, with a new date. This policy covers the extension; this website itself uses Cloudflare Web Analytics.</p>
+<p>Contact: <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+</section>
+
+<h2 id="contact">連絡先</h2>
+<p>このポリシーや拡張機能についてのお問い合わせは、つじラボ（<a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a>）へお送りください。</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<p class="links"><a href="/">つじラボ トップ</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>© 2026 つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）</p>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f842d9810fe74f4cbd34336f780a7ed0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
