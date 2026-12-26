@@ -15,6 +15,10 @@
 - [つじラボができること](https://tsujilab.ai/#services): AI エージェントと速く確かに作る／AI の知見を生かした BPR／生産性を上げ、続く形にする。
 - [組織に取り入れるときのポイント](https://tsujilab.ai/reports/mba-game-ai-codev/#adopt)
 
+## Policies
+
+- [Reload All Tabs のプライバシーポリシー](https://tsujilab.ai/privacy/reload-all-tabs/): Chrome 拡張機能 Reload All Tabs は、利用者のデータを保存も送信もしません。タブの URL は、特殊なページを見分けるためだけにその場で読みます。日本語と英語。
+
 ## Contact
 
 - support@tsujilab.ai
