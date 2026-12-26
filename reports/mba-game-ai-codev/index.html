@@ -78,7 +78,7 @@
         {"@type": "Question", "name": "最初のコミットは 2026 年 2 月なのに、なぜ MBA-GAME の開発期間を「3〜4 か月」としているのですか？", "acceptedAnswer": {"@type": "Answer", "text": "8 月までは、経営ゲームの部分を少しずつ進めていた程度だったからです。PR とレビューの流れで本格的に作り始めた 9 月 1 日から 12 月 19 日までに、全コミットの約 9 割（1,346 件中 1,194 件）が入っていて、PR もすべてこの期間にあります。そのため、ここを本格的に作った期間としました。"}},
         {"@type": "Question", "name": "MBA-GAME の開発は、従来の開発と比べて何倍速いのですか？", "acceptedAnswer": {"@type": "Answer", "text": "あえて 1 つの倍率は出していません。行数から工数を出す見積もりの式は、2000 年前後の業務システムをもとに作られています。AI が書くコードは行数が増えやすいので、倍率が実態より大きく出てしまいがちです。代わりに、作った量と人がかけた時間をそのまま載せて、読んだ方が自分のチームの記録と比べられるようにしました。"}},
         {"@type": "Question", "name": "MBA-GAME では、AI が書いたコードの品質をどう確かめたのですか？", "acceptedAnswer": {"@type": "Answer", "text": "4 段階で確かめました。まず AI が、変更の種類ごとに決めた確認を回してから PR を出します（テストのコードは約 17.6 万行で、本番の約 11.4 万行より多いです）。次に、Chrome DevTools Protocol で実際のブラウザや Android 実機を操作するスクリプトが、画面の流れ・配色・お金の計算・オフラインでの動きを確かめます。CI では型・ビルド・テストを回し、Codex のレビューが終わって指摘が残っていないと main に取り込めないようにしました。最後に人が Pixel と Xperia の実機で遊んで確かめ、見つかった不具合は決まりと、同じ失敗に気づけるテストに書き足しました。"}},
-        {"@type": "Question", "name": "MBA-GAME の進め方を、自社の業務に取り入れることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。つじラボ（support@tsujilab.ai）では、この知見と、事業会社で培ってきた BPR の経験を合わせて、AI の導入・活用、業務の見直し、組織の生産性向上のご相談をお受けしています。"}}
+        {"@type": "Question", "name": "MBA-GAME の進め方を、自社の業務に取り入れることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。"}}
       ]
     }
   ]
@@ -393,18 +393,6 @@
 <tr><td><strong>失敗を決まりに変える</strong></td><td>起きた事故を 13 項の決まりにし、同じ失敗に気づけるテストを足しました</td><td>AI の間違いを手順書や指示文に書き足します。AI は毎回それを読むので、同じ間違いが減っていきます</td></tr>
 </table></div>
 <p>たとえば月次報告なら、AI に下書きを作ってもらう前に、売上や費用をどの表と突き合わせるかを決めておきます。担当者が元の数字と照らし合わせ、責任者が提出を承認します。集計の漏れが見つかったら、次の回の確認項目と AI への指示に書き足します。</p>
-<div class="cta" id="contact">
-<h3>AI の導入・活用、組織の生産性向上、BPR のご相談はこちら</h3>
-<p>MBA-GAME の開発で試した「人が決め、AI が書いて確かめる」やり方は、ソフトウェア開発だけでなく、ふだんの業務の進め方にも生かせます。つじラボでは、この開発で得た AI の知見と、事業会社で培ってきた BPR の経験を合わせて、次のようなお手伝いをしています。</p>
-<ul>
-<li><strong>AI エージェントと、速く確かに作る</strong>：AI エージェントとの協働を仕組みにして、アプリや業務ツールを品質を保ったまま速く作ります。開発チームへの仕組みづくりもお手伝いします。</li>
-<li><strong>AI の知見を生かした BPR</strong>：どの業務に AI を使い、何を人が決め、AI の出力をどう確かめるか。そこから業務の流れを一緒に組み直します。</li>
-<li><strong>生産性を上げ、続く形にする</strong>：人と AI の役割分担、確かめる基準、決めたことや失敗の記録を仕組みにして、改善が積み上がっていく組織づくりをお手伝いします。</li>
-</ul>
-<p>メールには、①見直したい業務、②いま時間がかかっていることや困っていること、③相談したいことを、分かる範囲でお書きください。たとえば「月次報告の集計に時間がかかっている。AI に任せるところと、人が確かめるところを整理したい」といった内容で大丈夫です。</p>
-<a class="btn" href="mailto:support@tsujilab.ai?subject=%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a>
-</div>
 
 <h2 id="faq">よくある質問</h2>
 <details><summary>MBA-GAME の開発で、1 人と AI は 3〜4 か月にどれくらい作ったのですか？</summary>
@@ -424,7 +412,7 @@
 <details><summary>MBA-GAME では、AI が書いたコードの品質をどう確かめたのですか？</summary>
 <p>4 段階で確かめました。まず AI が、変更の種類ごとに決めた確認を回してから PR を出します（テストのコードは約 17.6 万行で、本番の約 11.4 万行より多いです）。次に、Chrome DevTools Protocol で実際のブラウザや Android 実機を操作するスクリプトが、画面の流れ・配色・お金の計算・オフラインでの動きを確かめます。CI では型・ビルド・テストを回し、Codex のレビューが終わって指摘が残っていないと main に取り込めないようにしました。最後に人が Pixel と Xperia の実機で遊んで確かめ、見つかった不具合は決まりと、同じ失敗に気づけるテストに書き足しました。</p></details>
 <details><summary>MBA-GAME の進め方を、自社の業務に取り入れることはできますか？</summary>
-<p>できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。つじラボ（support@tsujilab.ai）では、この知見と、事業会社で培ってきた BPR の経験を合わせて、AI の導入・活用、業務の見直し、組織の生産性向上のご相談をお受けしています。</p></details>
+<p>できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。</p></details>
 
 <h2 id="sources">測り方と出典</h2>
 <ul>
@@ -470,7 +458,7 @@
 <p><strong>Who did what.</strong> Claude Code handled game logic, money flows and check tooling; Codex handled UI, artwork (OpenAI image generation) and automated reviews; Gemini generated motion videos that Python/ffmpeg tools turned into sprite sheets — for walks, one gait cycle is detected and sampled into 12 frames; for facility actions, the moving segment is cut at 12 fps — giving 22 diagonal walks for 11 staff, 24 outfit variants and 6 facility actions, plus five BGM tracks. The human decided priorities, play-tested on Pixel and Xperia devices and judged asset licences.</p>
 <p><strong>Tech stack.</strong> TypeScript (strict), Vite 8, Lit 3, LocalForage + Zod + checksums for saves, a service worker for fully offline solo play, Capacitor 9 for Android, and WebSocket two-player matches in which the server never simulates the game: both clients compute each week from the same seed and moves, and the server compares per-week state hashes (replay on mismatch, stop on a second mismatch), with a Node server and a Cloudflare Workers (Durable Objects) prototype. Quality gates: Vitest (1,073 test files, golden and invariant suites, long auto-play balance runs); about 140 of the 204 scripts drive headless Chrome — and real Android WebViews — through the Chrome DevTools Protocol; CSP; automated WCAG contrast audits; CodeQL; and a required CI check that blocks merging to main until the Codex review has finished with no unresolved findings.</p>
 <p><strong>How it worked.</strong> Seven mechanisms made it repeatable: one shared rulebook for Claude Code and Codex, an index of checks to run per kind of change, incident-driven rules backed by tests, a decision log (D-1 to D-160), hand-off notes across sessions, division of labour with cross-review, and AI-run product evaluations.</p>
-<p><strong>Bringing it into an organisation.</strong> Build the checks before asking AI to write; move people's work towards deciding and confirming; turn every failure into a written rule and a test. The same three points apply to business processes, not only to software. Combining this AI know-how with BPR experience gained at operating companies, Tsuji Lab helps organisations build quickly with AI agents, redesign workflows and raise productivity.</p>
+<p><strong>Bringing it into an organisation.</strong> Build the checks before asking AI to write; move people's work towards deciding and confirming; turn every failure into a written rule and a test. The same three points apply to business processes, not only to software.</p>
 <p><strong>Why no "N× faster" figure.</strong> Classic estimation formulas were calibrated on business systems around 2000 and count lines, which AI tends to inflate, so we publish measured counts and hours instead and let readers compare with their own teams.</p>
 <p>Author: Taimu Tsuji, Founder of Tsuji Lab — <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
 </section>
