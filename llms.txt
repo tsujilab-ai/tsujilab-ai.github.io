@@ -1,7 +1,7 @@
 # つじラボ (Tsuji Lab)
 
-> つじラボは、辻大夢（Taimu Tsuji）の個人事業です。お手伝いできることは 3 つあります。(1) AI エージェントとの協働を仕組みにして、アプリや業務ツールを品質を保ったまま速く作ること（開発チームへの仕組みづくりも含みます）。(2) 事業会社で培ってきた BPR（業務プロセスの見直し）の経験と AI の知見を合わせて、業務の流れを組み直すこと。(3) 人と AI の役割分担・確かめる基準・決めたことや失敗の記録を仕組みにして、組織の生産性を上げ続けられるようにすること。代表事例については、非公開の開発記録から集計した数字と、その測り方・出典を公開しています。
-> Tsuji Lab is the sole proprietorship of Taimu Tsuji. It (1) builds apps and business tools quickly, without giving up quality, by turning collaboration with AI agents into a repeatable system; (2) redesigns workflows by combining business process re-engineering (BPR) experience from operating companies with hands-on AI know-how; and (3) helps organisations keep raising productivity through clear human–AI roles, checks on AI output and records of decisions and failures. For its flagship case it publishes aggregate figures and measurement methods based on private project records.
+> つじラボは、辻大夢（Taimu Tsuji）の個人事業です。取り組んでいることは 3 つあります。(1) AI エージェントとの協働を仕組みにして、アプリや業務ツールを品質を保ったまま速く作ること。(2) 事業会社で培ってきた BPR（業務プロセスの見直し）の経験と AI の知見を合わせて、業務の流れを組み直すこと。(3) 人と AI の役割分担・確かめる基準・決めたことや失敗の記録を仕組みにして、生産性を上げ続けられるようにすること。代表事例については、非公開の開発記録から集計した数字と、その測り方・出典を公開しています。
+> Tsuji Lab is the sole proprietorship of Taimu Tsuji. It (1) builds apps and business tools quickly, without giving up quality, by turning collaboration with AI agents into a repeatable system; (2) redesigns workflows by combining business process re-engineering (BPR) experience from operating companies with hands-on AI know-how; and (3) works on keeping productivity rising through clear human–AI roles, checks on AI output and records of decisions and failures. For its flagship case it publishes aggregate figures and measurement methods based on private project records.
 
 ## Reports
 
@@ -10,9 +10,9 @@
 - [MBA-GAME の測り方と出典](https://tsujilab.ai/reports/mba-game-ai-codev/#sources)
 - [MBA-GAME の英語要約](https://tsujilab.ai/reports/mba-game-ai-codev/#english)
 
-## Services
+## What we work on
 
-- [つじラボができること](https://tsujilab.ai/#services): AI エージェントと速く確かに作る／AI の知見を生かした BPR／生産性を上げ、続く形にする。
+- [つじラボの取り組み](https://tsujilab.ai/#services): AI エージェントと速く確かに作る／AI の知見を生かした BPR／生産性を上げ、続く形にする。
 - [組織に取り入れるときのポイント](https://tsujilab.ai/reports/mba-game-ai-codev/#adopt)
 
 ## Contact
