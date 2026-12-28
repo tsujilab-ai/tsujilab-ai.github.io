@@ -9,6 +9,7 @@
 - [MBA-GAME の使った技術](https://tsujilab.ai/reports/mba-game-ai-codev/#tech)
 - [MBA-GAME の測り方と出典](https://tsujilab.ai/reports/mba-game-ai-codev/#sources)
 - [MBA-GAME の英語要約](https://tsujilab.ai/reports/mba-game-ai-codev/#english)
+- [16 言語の防災アプリで、「情報なし」と「確認できない」を分けた話](https://tsujilab.ai/reports/japan-disaster-alert/): 訪日客と日本で暮らす外国人に向けた、非公式の無料 Web アプリ Japan Disaster Alert の開発記録です。情報を取れないときに「警報なし」と見せない設計、現在地を約 1 km に丸めて送る仕組み、まだできていないこと（母語話者による訳の確認など）を載せています。避難指示と避難所の開設状況は扱っていません。日本語の本文＋英語の要約＋FAQ。
 
 ## What we work on
 
