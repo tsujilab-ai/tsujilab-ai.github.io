@@ -8,6 +8,14 @@ import json, math, pathlib, re, sys, html
 HERE = pathlib.Path(__file__).parent
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent
 
+# ---- プライバシーポリシーの FAQ ----
+PRIVACY_RELOAD_FAQ = [
+    ("Reload All Tabs は、閲覧履歴を集めますか？",
+     "いいえ、集めません。Reload All Tabs は、アイコンを押したときに開いているタブの URL をその場で読みますが、更新できない特殊なページを見分けるためだけに使い、保存も送信もしません。"),
+    ("Reload All Tabs は、ページの中身を読みますか？",
+     "いいえ、読みません。Reload All Tabs には、ページの中身を読み書きする権限がありません。"),
+]
+
 # ---- FAQ（ページごと。FAQ の HTML と JSON-LD の FAQPage の両方に使う。答えは です・ます調） ----
 REPORT_FAQ = [
     ("MBA-GAME の開発で、1 人と AI は 3〜4 か月にどれくらい作ったのですか？",
@@ -157,6 +165,7 @@ def render(src, faq, extra):
 
 # ページの一覧。レポートを足すときはここに 1 行足す（あわせて sitemap.xml・llms.txt・トップの「実績とレポート」にも）
 PAGES = [
+    ("privacy/reload-all-tabs.src.html", "privacy/reload-all-tabs/index.html", PRIVACY_RELOAD_FAQ, {}),
     ("top.src.html", "index.html", TOP_FAQ, {}),
     ("reports/mba-game-ai-codev.src.html", "reports/mba-game-ai-codev/index.html", REPORT_FAQ, {"{{CHART}}": chart(), "{{FLOW}}": flow()}),
 ]
