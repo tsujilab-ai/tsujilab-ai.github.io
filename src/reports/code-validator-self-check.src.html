@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI が書いた検査ツールを自分の 26 リポにかけたら、直すべきはツール自身だった｜つじラボ</title>
+<meta name="description" content="AI が書いたコードの検査ツール code-validator を個人の 26 リポジトリ・3,569 ファイルにかけた結果、本物の脆弱性は 0 件でした。見つかったのはツール自身の不具合で、直すとセキュリティの指摘は 37 件から 15 件に減りました。誤検知の内訳と直し方をまとめています。">
+<link rel="canonical" href="https://tsujilab.ai/reports/code-validator-self-check/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="theme-color" content="#e86f22">
+<meta name="author" content="辻大夢（Taimu Tsuji）">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="つじラボ / Tsuji Lab">
+<meta property="og:title" content="AI が書いた検査ツールを自分の 26 リポにかけたら、直すべきはツール自身だった">
+<meta property="og:description" content="26 リポジトリ・3,569 ファイルで本物の脆弱性は 0 件。見つかったのはツール自身の不具合で、直すと指摘は 37 件から 15 件に減りました。">
+<meta property="og:url" content="https://tsujilab.ai/reports/code-validator-self-check/">
+<meta property="og:image" content="https://tsujilab.ai/reports/code-validator-self-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tsujilab.ai/#org",
+      "name": "つじラボ",
+      "alternateName": "Tsuji Lab",
+      "url": "https://tsujilab.ai/",
+      "logo": "https://tsujilab.ai/assets/brand/logo-square-white.png",
+      "email": "support@tsujilab.ai",
+      "founder": { "@id": "https://tsujilab.ai/#taimu" },
+      "sameAs": ["https://github.com/tsujilab-ai"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tsujilab.ai/#taimu",
+      "name": "辻大夢",
+      "alternateName": "Taimu Tsuji",
+      "jobTitle": "Founder, Tsuji Lab",
+      "worksFor": { "@id": "https://tsujilab.ai/#org" },
+      "url": "https://tsujilab.ai/",
+      "knowsAbout": ["AI-assisted software development", "Multi-agent development workflows", "Claude Code", "Codex", "Gemini", "Applied AI adoption", "Business process reengineering", "Business management"],
+      "sameAs": ["https://www.linkedin.com/in/taimu-tsuji-841902393/", "https://github.com/TTMK7777"]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://tsujilab.ai/reports/code-validator-self-check/#article",
+      "headline": "AI が書いた検査ツールを自分の 26 リポにかけたら、直すべきはツール自身だった",
+      "abstract": "AI が書いたコードの検査ツール code-validator を個人の 26 リポジトリ・3,569 ファイルにかけた結果、本物の脆弱性は 0 件でした。見つかったのはツール自身の不具合で、直すとセキュリティの指摘は 37 件から 15 件に減りました。誤検知の内訳と直し方をまとめています。",
+      "isPartOf": {
+        "@id": "https://tsujilab.ai/#site"
+      },
+      "inLanguage": [
+        "ja",
+        "en"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "image": "https://tsujilab.ai/reports/code-validator-self-check/og.png",
+      "author": {
+        "@id": "https://tsujilab.ai/#taimu"
+      },
+      "publisher": {
+        "@id": "https://tsujilab.ai/#org"
+      },
+      "mainEntityOfPage": "https://tsujilab.ai/reports/code-validator-self-check/",
+      "about": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "code-validator",
+          "codeRepository": "https://github.com/TTMK7777/code-validator",
+          "programmingLanguage": "Python",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": {
+            "@id": "https://tsujilab.ai/#taimu"
+          }
+        },
+        "AI-generated code",
+        "static analysis",
+        "false positives",
+        "Claude Code",
+        "Codex"
+      ],
+      "keywords": "code-validator, 静的解析, 誤検知, AI 生成コード, Claude Code, Codex, SQL インジェクション, Python"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tsujilab.ai/reports/code-validator-self-check/#faq",
+      "mainEntity": [
+{{FAQ_LD}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/brand/logo-horizontal.png" alt="つじラボ Tsuji Lab" width="97" height="40"></a>
+<nav><a href="#result">結果</a><a href="#false">誤検知</a><a href="#fixes">直し方</a><a href="#faq">FAQ</a><a href="#english">English</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="kicker">REPORT · 2026-12-25</span>
+<h1>AI が書いた検査ツールを自分の 26 リポにかけたら、直すべきはツール自身だった</h1>
+<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-25 · <a href="#english">English summary</a></p>
+<section class="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">要約</h2>
+<ul>
+<li>つじラボは、AI が書いたコードから危ない書き方を探すツール「code-validator」を公開しています。今回、これを個人の <strong>26 リポジトリ・3,569 ファイル</strong>にかけてみました。</li>
+<li>セキュリティの指摘は 37 件出ました。AI（Claude Code）が 1 件ずつ調べたところ、<strong>本物の脆弱性は 0 件</strong>でした。「eval() を使わないこと」と書いた文書にまで、ツールが反応していました。</li>
+<li>ツールを直して同じリポジトリにかけ直すと、指摘は <strong>37 件から 15 件</strong>に減りました。</li>
+</ul>
+</section>
+<div class="kpis">
+<div class="kpi"><div class="v">26<small> リポ</small></div><div class="k">検査した自分のリポジトリ（3,569 ファイル）</div></div>
+<div class="kpi"><div class="v">0<small> 件</small></div><div class="k">1 件ずつ確かめて見つかった本物の脆弱性</div></div>
+<div class="kpi"><div class="v">37→15<small> 件</small></div><div class="k">セキュリティの指摘（修正の前と後）</div></div>
+<div class="kpi"><div class="v">13→208<small> 件</small></div><div class="k">ツール自身のテスト（7 月の見直し前と 12 月）</div></div>
+</div>
+</div></div>
+
+<main class="wrap">
+<article>
+<nav class="audience" aria-label="読む人別の入口">
+<a href="#adopt"><strong>AI 導入の担当者の方へ</strong><span>確認ツールを使い始める前に試すこと</span></a>
+<a href="#fixes"><strong>開発者の方へ</strong><span>誤検知の内訳と直し方、直した隣で起きた見逃し</span></a>
+<a href="#author"><strong>キャリアエージェント・採用担当の方へ</strong><span>著者が受け持ったことと、連絡先</span></a>
+<a href="https://github.com/TTMK7777/code-validator"><strong>コードを見たい方へ</strong><span>code-validator は GitHub で公開しています（MIT ライセンス）</span></a>
+</nav>
+
+<h2 id="tool">code-validator はどんなツール？</h2>
+<p class="answer">code-validator は、AI が書いたコードによくある危ない書き方を、コードを動かさずに探す Python 製のツールです。</p>
+<p>見ているのは、コードに直接書かれたパスワードや API キー、外から来た値をそのまま混ぜた SQL などで、ルールは 20 個あります。コードは外に送りません。ただし、使っている部品の脆弱性を調べる機能は、公開のデータベースに問い合わせます。</p>
+<p>作りは単純で、1 行ずつ書き方の形を見ているだけです。その値がどこから来たのかまでは分からないので、指摘が出たら人が見て判断します。</p>
+
+<h2 id="result">自分のリポジトリにかけて、何が分かった？</h2>
+<p class="answer">26 リポジトリから本物の脆弱性は見つかりませんでした。修正前の指摘 37 件のうち 22 件は、ツールを直すと消えました。</p>
+<div class="table-wrap"><table>
+<caption>同じ 26 リポジトリを、修正前と修正後の code-validator で検査した結果（2026-12-25 に測定）</caption>
+<tr><th>項目</th><th class="num">修正前</th><th class="num">修正後</th></tr>
+<tr><td>検査したファイル</td><td class="num">3,569</td><td class="num">3,569</td></tr>
+<tr><td>セキュリティの指摘</td><td class="num">37 件</td><td class="num">15 件</td></tr>
+<tr><td>うち本物の脆弱性</td><td class="num">0 件</td><td class="num">0 件</td></tr>
+<tr><td>書き方の指摘（長い行・使っていない import）</td><td class="num">1,009 件</td><td class="num">1,009 件</td></tr>
+</table></div>
+<p>書き方の指摘は、修正の前も後も 1,009 件でした。検査したファイルの数も同じです。</p>
+<p>なお、0 件と言えるのは 20 個のルールで見つかる範囲だけです。ほかの種類の脆弱性があるかどうかは、この検査では分かりません。</p>
+
+<h2 id="false">消えた 22 件は、何に反応していた？</h2>
+<p class="answer">いちばん多かったのは、危ない関数の名前が出てくるだけの説明文や文字列で、22 件のうち 8 件ありました。</p>
+<div class="table-wrap"><table>
+<caption>消えた誤検知 22 件の内訳</caption>
+<tr><th>反応した相手</th><th>件数</th><th>例</th></tr>
+<tr><td>説明文や文字列の中の関数名</td><td>8 件</td><td>「eval() を使わないこと」と書いた決まりの文書まで、eval を使ったコードとして数えていました</td></tr>
+<tr><td>外の値が入らない SQL</td><td>7 件</td><td>表の名前のような、プログラムの中で決まる部品だけを差し込む SQL でした</td></tr>
+<tr><td>「update」という単語</td><td>6 件</td><td>画面に出す「update」の文字や git の <code>update-index</code> を、SQL の UPDATE 文と取り違えました</td></tr>
+<tr><td>接続先の書式の例</td><td>1 件</td><td>テスト用の接続文字列を、本物のパスワード入りと判断しました</td></tr>
+</table></div>
+<h3>残った 15 件は？</h3>
+<p>残った 15 件も、1 件ずつ確かめました。6 件は、別の検査ツールを試すためにわざと書いた危ないコードやダミーの鍵です。別の 6 件は、動画を切り出す命令の <code>select=</code> を SQL の SELECT と取り違えたものでした。残りの 3 件は、<code>exec</code> という名前の普通の関数、値の入らない検索条件、テストの中だけで使う計算式です。</p>
+<p>動画の <code>select=</code> のような取り違えは、まだ直していません。直すときは、本物の SQL まで見逃すようにならないかも確かめる必要があります。</p>
+
+<h2 id="origin">最初の版はどうだった？</h2>
+<p class="answer">最初の版は AI が 808 行を一度に書いたもので、動いていない機能がいくつもありました。気づくまでに約 5 か月かかっています。</p>
+<p>2026 年 2 月 18 日の最初のコミットには、本体も説明書も自動検査の設定も入っていました。見た目には、ひととおりそろっています。7 月 30 日に説明書と実装を突き合わせて、ようやく次のことが分かりました。</p>
+<ul>
+<li>使っていない import を探す検査は、名前を集めたところで終わっていて、必ず「0 件」を返していました。</li>
+<li>秘密鍵を探すパターンの 1 つは、書いてあるのにどこからも呼ばれていませんでした。</li>
+<li>検査から外すフォルダを設定しても、何も起きませんでした。</li>
+<li>部品の脆弱性の検査が途中で失敗しても、自動検査は合格のままでした。</li>
+</ul>
+<p>エラーが出ないので、画面には「0 件」としか出ません。問題が無かったのか、そもそも調べていないのか、見分けがつかない状態でした。いまは、検査が失敗したら重大な指摘として出るようにしています。</p>
+
+<h2 id="fixes">どう直した？</h2>
+<p class="answer">誤検知した行をそのままテストに写し、直す前に落ちることを見てから直しました。</p>
+<p>たとえば「eval() を使わないこと」という文は、反応してはいけない例としてテストに入れます。隣には、本当に <code>eval</code> を呼んでいる例も置きます。これが無いと、ルールごと消してもテストに通ってしまいます。直し終えたら同じリポジトリにかけ直し、増えた指摘と消えた指摘を見比べました。</p>
+<h3>1 回では直りませんでした</h3>
+<p>11 月 22 日の最初の修正（PR #97）を別の AI（Codex）に見てもらうと、5 件の指摘が返ってきました。それを直した PR でまた 1 件、次の PR で 2 件です。指摘が無くなったのは、4 本目の PR #100 でした。</p>
+<p>返ってきた指摘の多くは、見逃しについてでした。誤検知を減らそうと文字列の中を無視したら、同じ行の後ろにある本物の呼び出しまで見なくなっていた、といったものです。</p>
+
+<h2 id="adopt">業務で AI の確認ツールを使うなら？</h2>
+<p class="answer">使い始める前に、わざと間違えたものを混ぜて、ツールが見つけるかどうかを試してください。</p>
+<p>請求書の確認を AI に任せる場合なら、金額を書き換えた請求書を何枚か入れておきます。それが素通りするようなら、「問題なし」と出た残りの請求書も、まだ人が見たほうが安全です。</p>
+<p>次に、過去の請求書をまとめて通し、的外れな指摘が何件出るかを数えます。多ければ条件を緩めますが、そのときは最初に混ぜた間違いをもう一度通します。code-validator では、緩めた直後の見逃しに自分では気づけませんでした。</p>
+
+<h2 id="faq">よくある質問</h2>
+{{FAQ_HTML}}
+
+<h2 id="sources">測り方と出典</h2>
+<ul>
+<li><strong>検査した対象</strong>：著者個人の 26 リポジトリです。勤務先の仕事に関係するもの、関係するか判断がつかないものは除きました。26 のうち 2 つには、検査の対象になる種類のファイルがありませんでした。</li>
+<li><strong>検査したファイル</strong>：各リポジトリの main に入っている Python・JavaScript・TypeScript・JSON・YAML です。手元だけにあるファイルは含めていません。</li>
+<li><strong>比べた版</strong>：修正前は PR #97 の直前、修正後は 2026-12-25 時点の main（<code>ee6abe7</code>）です。部品の脆弱性を調べる機能は切りました。</li>
+<li><strong>本物かどうかの判断</strong>：修正前と修正後の指摘を合わせた 37 件を、AI（Claude Code）が前後の行と一緒に 1 件ずつ見て分けました。外部の専門家による監査ではありません。</li>
+<li><strong>11 月の数字との違い</strong>：公開している PR #97 には、別の集まり（54 リポジトリ）で測った数字があります。対象が違うので、このレポートの数字とは一致しません。</li>
+<li><strong>テストの件数</strong>：13 件は 7 月の見直し前（変更履歴の記録）、208 件は 2026-12-23 の自動検査の結果です。</li>
+<li><strong>公開しているもの</strong>：<a href="https://github.com/TTMK7777/code-validator">code-validator のリポジトリ</a>、<a href="https://github.com/TTMK7777/code-validator/blob/main/CHANGELOG.md">変更履歴</a>、<a href="https://github.com/TTMK7777/code-validator/pull/97">PR #97</a>・<a href="https://github.com/TTMK7777/code-validator/pull/98">#98</a>・<a href="https://github.com/TTMK7777/code-validator/pull/99">#99</a>・<a href="https://github.com/TTMK7777/code-validator/pull/100">#100</a></li>
+</ul>
+
+<h2 id="author">著者について</h2>
+<div class="author">
+<img src="/assets/brand/logo-round.png" alt="つじラボのロゴ" width="88" height="88">
+<div>
+<h3>辻大夢（Taimu Tsuji）</h3>
+<p class="role">Founder, つじラボ（Tsuji Lab）</p>
+<p>AI エージェントとの協働を仕組みにした開発と、事業会社で培ってきた BPR の経験を生かした業務の見直し・生産性向上に取り組んでいます。code-validator では、著者が何を検査するか、どこで修正を終えるかを決めました。コードとテストを書くこと、指摘を 1 件ずつ見て分けること、PR のレビューは AI（Claude Code と Codex）が受け持ちました。</p>
+<a class="btn" href="https://www.linkedin.com/in/taimu-tsuji-841902393/">辻大夢の LinkedIn プロフィール</a>
+<a class="btn ghost" href="mailto:support@tsujilab.ai">メールで連絡する</a>
+</div>
+</div>
+
+<section class="en" id="english" lang="en">
+<h2>English summary</h2>
+<ul class="tldr">
+<li>Tsuji Lab publishes code-validator, an open-source static scanner for AI-generated code. We ran it on <strong>26 personal repositories (3,569 files)</strong> and had an AI (Claude Code) review every security finding.</li>
+<li>The version before the fixes reported 37 security findings. <strong>None was a real vulnerability.</strong> Most of what surfaced were defects in the scanner itself: it reacted to prose that mentions <code>eval()</code>, to fixed SQL, and to the word "update".</li>
+<li>After the fixes, findings fell <strong>from 37 to 15</strong>, while the 1,009 code-style findings stayed the same, so the drop did not come from scanning fewer files.</li>
+</ul>
+<p><strong>Where the defects came from.</strong> An AI wrote the first 808-line version in a single commit in February 2026. For about five months nobody noticed that one check always returned zero findings, one secret pattern was never called, and the exclusion setting did nothing. "No problem" and "not checked" looked identical.</p>
+<p><strong>What fixing taught us.</strong> Exceptions added to cut false positives created missed detections right beside them. It took four pull requests, each reviewed by a second AI (Codex), before no findings remained.</p>
+<p><strong>For organisations.</strong> Before trusting a tool that checks AI output, feed it known mistakes, run it on your own real material, and re-test what must be caught whenever you relax a rule.</p>
+<p><strong>Limits.</strong> "Zero" covers only what these 20 line-based rules can detect. The findings were reviewed by an AI (Claude Code), not by an external auditor.</p>
+<p>Author: Taimu Tsuji, Founder of Tsuji Lab — <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+</section>
+</article>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<p class="links"><a href="/">つじラボ トップ</a><a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>© 2026 つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）</p>
+</div></footer>
+</body>
+</html>
