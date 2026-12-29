@@ -151,7 +151,7 @@ figure.chart svg.chart-narrow, figure.diagram svg.diagram-narrow { display: none
   .table-wrap td:first-child:nth-last-child(3) ~ td:last-child { min-width: 7em; }
 }
 
-/* できること（トップ）：3 本の柱のカード。上辺にオレンジの帯 */
+/* 取り組み（トップ）：3 本の柱のカード。上辺にオレンジの帯 */
 .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 8px; }
 .offer { background: var(--panel); color: var(--text); border-radius: var(--radius); border-top: 6px solid var(--brand); padding: 6px 18px 14px; box-shadow: 0 2px 10px rgba(16, 24, 40, .08); }
 .offer h3 { margin: 12px 0 8px; font-size: 1.1rem; line-height: 1.45; }
