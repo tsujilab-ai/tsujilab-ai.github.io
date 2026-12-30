@@ -9,24 +9,29 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 |---|---|
 | `src/top.src.html` | トップの元 |
 | `src/reports/<slug>.src.html` | レポートの元 |
-| `src/build.py` | 元に FAQ・グラフ・図を差し込んで公開用の HTML を書き出す。FAQ の本文もここ |
+| `src/**/<名前>.faq.json` | そのページの FAQ の本文 |
+| `src/reports/<slug>.card.html`・`<slug>.llms.md` | トップの「実績とレポート」に載る紹介と、`llms.txt` に載る行 |
+| `src/llms.src.txt` | `llms.txt` のうち、レポートの行以外 |
+| `src/build.py` | 元に FAQ・グラフ・図・レポートの一覧を差し込んで、公開用のファイルを書き出す |
+| `src/check.py`・`src/test_site.py` | 公開前の確認用のスクリプトと、それが間違いを見つけられるかのテスト。PR ごとに自動でも回る |
 | `src/images/*.html` | OG 画像・アイコンの元（headless Chrome で撮る） |
-| `index.html`・`reports/<slug>/index.html` | **出力**。直接直さない（元を直して作り直す） |
+| `index.html`・`reports/<slug>/index.html`・`llms.txt`・`sitemap.xml` | **出力**。直接直さない（元を直して作り直す） |
 | `assets/site.css` | 見た目のすべて（明暗 2 テーマ） |
-| `llms.txt`・`sitemap.xml`・`robots.txt` | AI と検索エンジン向けの案内 |
+| `robots.txt` | 検索エンジン向けの案内 |
 
 作り直す: リポのルートで `python src/build.py`（確認用に別の場所へ出すなら `python src/build.py <フォルダ>`）。
 差し込み漏れ（`{{…}}` が残る）と JSON-LD の書き損じは、ビルドが止めます。
 
-アクセス計測（Cloudflare Web Analytics）のタグは、`src/build.py` が全ページの `</body>` の直前に入れます。ページの元には書きません。`PAGES` を通さずに置いた HTML でタグが無いものがあると、ビルドが止めます。
+アクセス計測（Cloudflare Web Analytics）のタグは、`src/build.py` が全ページの `</body>` の直前に入れます。ページの元には書きません。元が無いまま手で置いた HTML は、`python src/check.py` が見つけます。
 
 ### レポートを足すとき
 
-1. `src/reports/<slug>.src.html` を、今あるレポートを写して作る（`<slug>` は英小文字とハイフン）
-2. `src/build.py` に FAQ の一覧を足し、末尾の `PAGES` に 1 行足す
-3. 画面写真は `reports/<slug>/img/`、OG 画像は `reports/<slug>/og.png`（元は `src/images/` に置く）
-4. トップの「実績とレポート」、`sitemap.xml`、`llms.txt` に 1 件ずつ足す
-5. 下の「公開前の確認」を通す
+1. `src/reports/` に、今あるレポートを写して 4 つのファイルを作る（`<slug>` は英小文字とハイフン）: `<slug>.src.html`・`<slug>.faq.json`・`<slug>.card.html`・`<slug>.llms.md`
+2. 画面写真は `reports/<slug>/img/`、OG 画像は `reports/<slug>/og.png`（元は `src/images/` に置く）
+3. `python src/build.py` を回す。トップの一覧・`llms.txt`・`sitemap.xml` にはビルドが載せるので、手で足さない。並びは公開日（`article:published_time`）の古い順、サイトマップの日付は更新日（`article:modified_time`）を使う
+4. 下の「公開前の確認」を通す
+
+レポートを直したら、`article:modified_time` と JSON-LD の `dateModified` も直します。トップの文だけを直したら、`src/build.py` の `TOP_UPDATED` を直します。
 
 ## 2. 文体
 
@@ -71,11 +76,11 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 1. `<title>` と `meta description` に、そのページの答えを 1〜2 文で書く（固有名と数字を入れる）
 2. ヒーローの中に **3 行の要約**（`.summary`。見出しは「要約」）
 3. 各節の最初の段落を、その節の答えの 1 文にする（`<p class="answer">`）
-4. **FAQ** は `src/build.py` に書く。HTML の `<details>` と JSON-LD の `FAQPage` の両方に同じ文が入る。質問は単独で読んでも分かるように固有名を入れ（「MBA-GAME の開発で、…ですか？」）、答えは 1 文目で結論を言う
+4. **FAQ** は、ページの元と同じ場所の `<名前>.faq.json` に書く。HTML の `<details>` と JSON-LD の `FAQPage` の両方に同じ文が入る。質問は単独で読んでも分かるように固有名を入れ（「MBA-GAME の開発で、…ですか？」）、答えは 1 文目で結論を言う
 5. **JSON-LD**（`@graph`）: トップは `Organization`・`Person`・`WebSite`・`FAQPage`、レポートは `Organization`・`Person`・`Article`・`FAQPage`。`@id` はページをまたいで同じもの（`https://tsujilab.ai/#org`・`#taimu`・`#site`）を使う
 6. 英語の要約（`<section class="en" lang="en">`）を末尾に置く
 7. `canonical`・`og:*`（画像は 1200×630）・`article:published_time` を入れる
-8. `llms.txt` に 1 件、`sitemap.xml` に `lastmod` つきで 1 件足す
+8. `llms.txt` に載せる行を `<slug>.llms.md` に書く（`sitemap.xml` はビルドが作る）
 
 ## 5. デザイン（デザイン C）
 
@@ -118,14 +123,14 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 
 ローカルで `python -m http.server <port> --bind 127.0.0.1` を立て、実際のブラウザで見る（確認が済んだら止める）。
 
-- [ ] `python src/build.py` が通る（差し込み漏れ・JSON-LD の書き損じがない）
+- [ ] `python src/build.py` の後に、`python src/check.py` が「問題なし」になる。見るのは次の物: 差し込み漏れ、JSON-LD の書き損じ、作り直し忘れ、サイトの中のリンク切れ、使わない言い方（「である。」「を担当。」「概算」「持ち込む」）、手元のパス、窓口ではないメールアドレス、非公開リポの内部の名前（`.team/`）
 - [ ] 幅 375px と 1280px、ライトとダークの 4 通りで画面を撮って目で見る
 - [ ] 横にはみ出さない（`document.documentElement.scrollWidth` と `clientWidth` が同じ）。表は `.table-wrap` の中だけで送る
 - [ ] 壊れた画像が 0（`img.naturalWidth === 0` が無い）
 - [ ] 新しい部品・色は明暗両方で AA（4.5:1）以上
-- [ ] 文体: 出力の HTML を「である。」「担当。」「概算」「持ち込む」で検索して残っていない（「工数」は見積もりの式の説明でだけ使う）
-- [ ] 公開してはいけないものが無い: 手元のパス（`C:\`・`/c/Users`・`AppData`）、個人のメールアドレス、非公開リポジトリの内部の名前（`.team/` など）、過去問の本文
-- [ ] トップの紹介・`llms.txt`・`sitemap.xml` を足した／直した
+- [ ] 文体: 「工数」は見積もりの式の説明でだけ使っている（ほかの言い方も、上の表と合わせて読む）
+- [ ] 公開してはいけないもののうち、機械で見ていない物が無い: 過去問の本文、勤務先が分かる情報、非公開リポジトリの中身
+- [ ] 確認用のスクリプトに見る物を足したら、`src/test_site.py` に、わざと間違えた例を 1 つ足した
 
 ## 7. 公開の手順
 
