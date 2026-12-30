@@ -6,6 +6,7 @@
 ## Reports
 
 - [1 人と AI で 3〜4 か月：MBA-GAME の開発実績を数字で見る](https://tsujilab.ai/reports/mba-game-ai-codev/): 辻大夢 1 人と 3 つの AI（Claude Code・Codex・Gemini）が、2026 年 9 月 1 日〜12 月 19 日に経営学習ゲーム MBA-GAME の開発を進めた記録です。8 月 30 日と 12 月 19 日の main を比べると、本番コードは約 3 万行から約 11.4 万行（約 8.4 万行の増加）、テストの記述（it・test の数）は 1,120 件から 11,310 件、確認用のスクリプトは 11 本から 204 本、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。期間中にマージした PR は 1,196 本です。人がかけた時間は記録がなく、2 通りの見積もりで約 140 時間と約 440 時間です。使った技術（TypeScript・Lit・Capacitor・WebSocket の決定論的な同期・CDP による実機の確認）、Gemini の動画から社員の動きを作った流れ、組織に取り入れるときのポイントも載せています。日本語の本文＋英語の要約＋FAQ。
+- [MBA-GAME はどんなゲームか](https://tsujilab.ai/reports/mba-game-ai-codev/#game): 社員 0 名の会社の社長になり、採用・製品づくり・営業・借入を週ごとに決める経営シミュレーションゲームです。楽しみながら経営的な視座を養うことを目指していて、2026 年 12 月 30 日時点で開発中です。
 - [MBA-GAME の使った技術](https://tsujilab.ai/reports/mba-game-ai-codev/#tech)
 - [MBA-GAME の測り方と出典](https://tsujilab.ai/reports/mba-game-ai-codev/#sources)
 - [MBA-GAME の英語要約](https://tsujilab.ai/reports/mba-game-ai-codev/#english)

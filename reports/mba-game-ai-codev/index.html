@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta property="article:published_time" content="2026-12-19">
-<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-30">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -57,13 +57,13 @@
       "isPartOf": { "@id": "https://tsujilab.ai/#site" },
       "inLanguage": ["ja", "en"],
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-30",
       "temporalCoverage": "2026-09-01/2026-12-19",
       "image": "https://tsujilab.ai/reports/mba-game-ai-codev/og.png",
       "author": { "@id": "https://tsujilab.ai/#taimu" },
       "publisher": { "@id": "https://tsujilab.ai/#org" },
       "mainEntityOfPage": "https://tsujilab.ai/reports/mba-game-ai-codev/",
-      "about": [{ "@type": "VideoGame", "name": "MBA-GAME", "description": "経営シミュレーションと中小企業診断士試験の勉強をひとつにした、スマホで遊べるゲームです。ひとりで遊ぶモードはオフラインで楽しめ、Android アプリと 2 人の通信対戦もあります。", "gamePlatform": ["Web browser", "Android"], "author": { "@id": "https://tsujilab.ai/#taimu" } }, "AI-assisted software development", "Claude Code", "Codex", "Gemini", "multi-agent development", "game development", "developer productivity"],
+      "about": [{ "@type": "VideoGame", "name": "MBA-GAME", "description": "楽しみながら経営的な視座を養うことを目指した、開発中の経営シミュレーションゲームです。社員 0 名の会社の社長になり、採用・製品づくり・営業・借入を週ごとに決めます。", "gamePlatform": ["Web browser", "Android"], "author": { "@id": "https://tsujilab.ai/#taimu" } }, "AI-assisted software development", "Claude Code", "Codex", "Gemini", "multi-agent development", "game development", "developer productivity"],
       "keywords": "Claude Code, Codex, Gemini, TypeScript, Lit, Vite, Vitest, Capacitor, PWA, WebSocket, Cloudflare Workers, Chrome DevTools Protocol, AI 共同開発, 生成 AI アニメーション"
     },
     {
@@ -94,7 +94,7 @@
 <div class="hero"><div class="wrap">
 <span class="kicker">REPORT · 2026-12-19</span>
 <h1>1 人と AI で 3〜4 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る</h1>
-<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-19 · <a href="#english">English summary</a></p>
+<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-19 · 更新 2026-12-30（ゲームの紹介と画面。開発の数字は 12 月 19 日時点）· <a href="#english">English summary</a></p>
 <section class="summary" aria-labelledby="summary-h">
 <h2 id="summary-h">要約</h2>
 <ul>
@@ -121,15 +121,18 @@
 </nav>
 
 <h2 id="game">MBA-GAME はどんなゲーム？</h2>
-<p class="answer">MBA-GAME は、経営シミュレーションゲームと中小企業診断士試験の勉強をひとつにした、スマホで遊べるアプリです。</p>
-<p>業界を選んで会社を立ち上げ、社員を雇い、製品を作り、毎月の決算を乗り越えながら上場を目指します。ひとりで遊ぶモードは通信なしで最後まで楽しめ、Android アプリ版と、2 人で遊べる通信対戦もあります。</p>
+<p class="answer">MBA-GAME（ゲームの中の表記は MBA GAME）は、楽しみながら経営的な視座を養うことを目指した、経営シミュレーションゲームです。</p>
+<p>社員 0 名の会社の社長になり、採用や製品づくり、営業、借入を週ごとに決めていきます。目標のひとつは上場です。</p>
+<p>例えば、取引先から「代金を前払いしたい」と提案が届くことがあります。受けると今月の資金は増えますが、売上になるのは納品する翌月です。お金の動きと売上のずれが、自分の会社で実際に起きます。</p>
+<p>会社で起きたことに合わせて、関係する経営理論が図鑑に増えていきます。どんな場面で出会ったかも残るので、あとから振り返れます。</p>
+<p>作ろうと思ったきっかけは、中小企業診断士の勉強です。教科書や過去問だけだとどうしても単調で、記憶するのが目的になってしまうと感じました。そこで、リアルな経営判断を下すゲームの中で、自分事として学べるようにしました。</p>
 <div class="shots">
-<figure><img src="img/home.jpg" alt="ホーム画面。今日の学習目安と、会社をつくる入口" width="448" height="952" loading="lazy"><figcaption>ホーム：学習と経営の入口</figcaption></figure>
 <figure><img src="img/industry.jpg" alt="会社を作る画面。IT・AI・製薬・量子技術などの業界を選ぶ" width="448" height="952" loading="lazy"><figcaption>業界を選んで会社を作る</figcaption></figure>
-<figure><img src="img/hiring.jpg" alt="採用の画面。候補者の能力値と月給" width="448" height="952" loading="lazy"><figcaption>候補者を比べて採用する</figcaption></figure>
-<figure><img src="img/overview.jpg" alt="経営の概要画面。オフィスの様子、今週のニュース、上場の判定" width="448" height="952" loading="lazy"><figcaption>オフィスとニュース、上場の条件</figcaption></figure>
+<figure><img src="img/overview.jpg" alt="経営の画面。オフィスで社員 4 人が働き、上に資金・従業員・売上が出ている" width="448" height="952" loading="lazy"><figcaption>社員が増えていくオフィス</figcaption></figure>
+<figure><img src="img/prepay.jpg" alt="今週の出来事の画面。取引先からの前払いの提案を、受けるか断るか選ぶ" width="448" height="952" loading="lazy"><figcaption>前払いの提案を受けるか決める</figcaption></figure>
+<figure><img src="img/theory.jpg" alt="経営理論図鑑の画面。二要因理論の説明と、出会った場面" width="448" height="952" loading="lazy"><figcaption>出会った経営理論を図鑑で読む</figcaption></figure>
 </div>
-<p class="note">画面は開発中のものです（2026-12-19 時点）。</p>
+<p class="note">まだ開発中で、画面は 2026-12-30 時点のものです。公開する版の中身は、変わることがあります。</p>
 
 <h2 id="what">3〜4 か月で何ができた？</h2>
 <p class="answer">2026 年 8 月 30 日と 12 月 19 日の時点を比べると、MBA-GAME の本番コードは約 3.8 倍、テストの記述は約 10 倍、確認用のスクリプトは約 19 倍、文書は約 9 倍になり、Android アプリと通信対戦も加わりました。</p>
