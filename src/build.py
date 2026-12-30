@@ -149,7 +149,16 @@ def build(root):
         for ext in (".card.html", ".llms.md"):
             assert beside(p, ext), f"{p}: {ext} が無い（トップと llms.txt に載らない）"
     cards, links = ("".join(beside(p, ext) for p in reports) for ext in (".card.html", ".llms.md"))
-    url = {p: f"{p.parent.relative_to(root).as_posix()}/{p.name.removesuffix('.src.html')}/" for p in pages}
+    url = {p: (p.parent.relative_to(root) / p.name.removesuffix(".src.html")).as_posix() + "/" for p in pages}
+    # 写して作ったページで、元のページの URL を直し忘れたらここで止まる
+    for p in pages:
+        t = p.read_text(encoding="utf-8")
+        for need in (f'<link rel="canonical" href="{SITE}{url[p]}">', f'<meta property="og:url" content="{SITE}{url[p]}">', f'<meta property="og:image" content="{SITE}{url[p]}'):
+            assert need in t, f"{p}: 自分の URL になっていない（{need}）"
+    for p in reports:
+        for ext in (".card.html", ".llms.md"):
+            other = set(re.findall(r"/reports/([\w-]+)/", beside(p, ext))) - {p.name.removesuffix(".src.html")}
+            assert not other and f"/{url[p]}" in beside(p, ext), f"{p}: {ext} のリンクが自分のページでない {other or ''}"
     dates = [("", max([TOP_UPDATED] + [meta(p, "modified_time") for p in reports]))] + [(url[p], meta(p, "modified_time")) for p in pages]
     files = {"index.html": render(top, {"{{REPORT_CARDS}}\n": cards})}
     for p in pages: files[url[p] + "index.html"] = render(p, {"{{CHART}}": chart(), "{{FLOW}}": flow()})

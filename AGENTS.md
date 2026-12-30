@@ -26,7 +26,7 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 
 ### レポートを足すとき
 
-1. `src/reports/` に、今あるレポートを写して 4 つのファイルを作る（`<slug>` は英小文字とハイフン）: `<slug>.src.html`・`<slug>.faq.json`・`<slug>.card.html`・`<slug>.llms.md`
+1. `src/reports/` に、今あるレポートを写して 4 つのファイルを作る（`<slug>` は英小文字とハイフン）: `<slug>.src.html`・`<slug>.faq.json`・`<slug>.card.html`・`<slug>.llms.md`。URL が写した元のままだと、ビルドが止めます
 2. 画面写真は `reports/<slug>/img/`、OG 画像は `reports/<slug>/og.png`（元は `src/images/` に置く）
 3. `python src/build.py` を回す。トップの一覧・`llms.txt`・`sitemap.xml` にはビルドが載せるので、手で足さない。並びは公開日（`article:published_time`）の古い順、サイトマップの日付は更新日（`article:modified_time`）を使う
 4. 下の「公開前の確認」を通す

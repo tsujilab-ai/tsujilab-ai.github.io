@@ -41,7 +41,7 @@ class Site(unittest.TestCase):
     def test_わざと入れた間違いを見つける(self):
         for bad, why in [("C:\\Users\\x", "手元のパス"), ("someone@example.com", "メールアドレス"), ("x-support@tsujilab.ai", "メールアドレス"),
                          ("support@tsujilab.ai.example.com", "メールアドレス"), (".team/memo", "内部の名前"), ("これは概算です", "使わない言い方"),
-                         ('<a href="/reports/none/">x</a>', "リンク切れ"), ('<img src="/none.png">', "リンク切れ"), ('<a href="#none">x</a>', "見出しが無い")]:
+                         ('<a href="/reports/none/">x</a>', "リンク切れ"), ('<img src="/none.png">', "リンク切れ"), ('<img src="img/none.jpg">', "リンク切れ"), ('<a href="#none">x</a>', "見出しが無い")]:
             with self.subTest(bad):
                 before = (self.src / "top.src.html").read_text(encoding="utf-8")
                 self.edit("top.src.html", "</body>", f"<p>{bad}</p></body>")
@@ -56,11 +56,29 @@ class Site(unittest.TestCase):
         self.assertTrue(check.check(self.root, {}))
 
     def test_レポートはファイルを置くだけで全部の一覧に載る(self):
-        self.add_report("new-one", "2027-01-05")
+        self.add_report("new-one", "2099-01-05")
         self.assertEqual(self.problems(), [])
         for name in ("index.html", "llms.txt", "sitemap.xml"):
             self.assertIn("/reports/new-one/", (self.root / name).read_text(encoding="utf-8"), name)
-        self.assertIn("<loc>https://tsujilab.ai/</loc><lastmod>2027-01-05<", (self.root / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("<loc>https://tsujilab.ai/</loc><lastmod>2099-01-05<", (self.root / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_写したレポートのURLの直し忘れで止まる(self):
+        self.add_report("new-one", "2099-01-05")
+        for ext, old in ((".src.html", 'rel="canonical" href="https://tsujilab.ai/reports/new-one/'), (".src.html", 'og:image" content="https://tsujilab.ai/reports/new-one/'),
+                         (".card.html", "/reports/new-one/"), (".llms.md", "/reports/new-one/")):
+            with self.subTest(ext=ext, old=old):
+                p = self.src / f"reports/new-one{ext}"; t = p.read_text(encoding="utf-8")
+                self.edit(f"reports/new-one{ext}", old, old.replace("new-one", "mba-game-ai-codev"))
+                with self.assertRaises(AssertionError): build.build(self.src)
+                p.write_text(t, encoding="utf-8", newline="\n")
+
+    def test_src直下のページも正しいURLになる(self):
+        for ext in (".src.html", ".faq.json"):
+            t = (self.src / f"reports/japan-disaster-alert{ext}").read_text(encoding="utf-8")
+            (self.src / f"about{ext}").write_text(t.replace("/reports/japan-disaster-alert/", "/about/"), encoding="utf-8", newline="\n")
+        shutil.copytree(self.root / "reports/japan-disaster-alert", self.root / "about")
+        self.assertEqual(self.problems(), [])
+        self.assertIn("<loc>https://tsujilab.ai/about/</loc>", (self.root / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_添えファイルを忘れたら止まる(self):
         for ext in (".faq.json", ".card.html", ".llms.md"):

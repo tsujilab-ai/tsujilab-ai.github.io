@@ -38,7 +38,7 @@ def check(root, files):
         base = build.SITE + name.removesuffix("index.html")
         links = re.findall(r'\s(?:(?:href|src)="|content="(?=https?://))([^"]+)"', text) if name in pages else re.findall(r"https?://[^\s)<]+", text)
         for link in links:
-            if not re.match(r"https?://|[/#.]", link): continue  # 説明文や mailto:
+            if re.match(r"(?!https?:)[a-z][a-z0-9+.-]*:", link): continue  # mailto: など
             u = urllib.parse.urlsplit(urllib.parse.urljoin(base, html.unescape(link)))
             if u.netloc != "tsujilab.ai": continue  # 外のサイトは調べない（相手の都合で赤になるため）
             path = urllib.parse.unquote(u.path).lstrip("/")
