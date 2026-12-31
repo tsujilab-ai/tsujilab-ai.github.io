@@ -2,55 +2,12 @@
 # 使い方（リポのルートで）:
 #   python src/build.py            … リポのルート（index.html・reports/<slug>/index.html）を書き換える
 #   python src/build.py <フォルダ>  … 確認用に別のフォルダへ書き出す
+# ページは src/**/<名前>.src.html を置くだけで見つかる。同じ場所に置く <名前>.faq.json（FAQ）・
+# <名前>.card.html（トップの紹介）・<名前>.llms.md（llms.txt の行）から、トップの一覧・llms.txt・sitemap.xml も作る。
 # 書き方・デザイン・公開前の確認は AGENTS.md に従う。出力の HTML は直接直さず、元ファイルを直して作り直す。
 import json, math, pathlib, re, sys, html
 
 HERE = pathlib.Path(__file__).parent
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent
-
-# ---- FAQ（ページごと。FAQ の HTML と JSON-LD の FAQPage の両方に使う。答えは です・ます調） ----
-REPORT_FAQ = [
-    ("MBA-GAME の開発で、1 人と AI は 3〜4 か月にどれくらい作ったのですか？",
-     "2026 年 8 月 30 日と 12 月 19 日の main を比べると、MBA-GAME の本番コードは約 3 万行から約 11.4 万行に増えました（約 8.4 万行の増加）。テストの記述（it・test の数）は 1,120 件から 11,310 件に、確認用のスクリプトは 11 本から 204 本に、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。9 月 1 日〜12 月 19 日にマージした PR は 1,196 本です。"),
-    ("MBA-GAME の開発で、辻大夢と 3 つの AI はそれぞれ何を担当したのですか？",
-     "辻大夢は、何を作るかを決めること（決めたことの記録 D-1〜D-160）、優先順位づけ、AI に渡す決まりと確認の手順の設計、実機での試遊、素材の利用条件の判断を受け持ちました。Claude Code は経営の計算・判定・データと確認用のスクリプト、Codex は画面・絵・PR ごとの自動レビュー、Gemini は人物の動きの動画と BGM を担当しました。"),
-    ("MBA-GAME では、Gemini を何に使ったのですか？",
-     "社員の動きと BGM に使いました。Gemini で人物が歩く・座る・飲むなどの動画を作り、Python と ffmpeg で作った専用の道具で、ゲームの部品（PNG の絵と JSON の座標）に作り直しています。歩きの動画は 1 周期を見つけて 12 コマを等間隔に切り出し、設備を使う動作は動いている区間を見つけて 1 秒 12 コマで切り出しました。こうして、社員 11 人の斜めの歩き 22 本、業界ごとの服装の歩き 24 本、設備を使う動作 6 種類ができました。BGM 5 曲も Gemini で作っています。"),
-    ("MBA-GAME は、どんな技術で作られているのですか？",
-     "TypeScript（strict）・Vite 8・Lit 3 で作っています。保存は LocalForage（IndexedDB）に、Zod によるデータの形の確認とチェックサムを組み合わせ、オフラインは Service Worker、Android は Capacitor 9 です。2 人対戦は WebSocket を使い、サーバーはゲームの計算をしません。2 台の端末が同じ乱数の種と手から 1 週間分を計算し、サーバーは週ごとに状態のハッシュを比べます。確認には Vitest（テストのファイル 1,073 本）と、Chrome DevTools Protocol で headless Chrome や Android 実機の WebView を操作するスクリプト（204 本のうち約 140 本）を使い、CI は GitHub Actions と CodeQL です。"),
-    ("MBA-GAME の開発で、人がかけた時間はどうやって見積もったのですか？",
-     "作業時間の記録がなかったので、2 つの方法で見積もりました。会話の記録が残っている 22 日の平均（1 日約 1.8 時間）を、コミットのあった 79 日に当てはめると約 140 時間です。コミットの時刻を、間隔 2 時間以内なら 1 つの作業として 151 のまとまりに分け、それぞれに準備の 30 分を足すと約 440 時間になります。後者には、AI だけが動いていた時間も含まれています。"),
-    ("最初のコミットは 2026 年 2 月なのに、なぜ MBA-GAME の開発期間を「3〜4 か月」としているのですか？",
-     "8 月までは、経営ゲームの部分を少しずつ進めていた程度だったからです。PR とレビューの流れで本格的に作り始めた 9 月 1 日から 12 月 19 日までに、全コミットの約 9 割（1,346 件中 1,194 件）が入っていて、PR もすべてこの期間にあります。そのため、ここを本格的に作った期間としました。"),
-    ("MBA-GAME の開発は、従来の開発と比べて何倍速いのですか？",
-     "あえて 1 つの倍率は出していません。行数から工数を出す見積もりの式は、2000 年前後の業務システムをもとに作られています。AI が書くコードは行数が増えやすいので、倍率が実態より大きく出てしまいがちです。代わりに、作った量と人がかけた時間をそのまま載せて、読んだ方が自分のチームの記録と比べられるようにしました。"),
-    ("MBA-GAME では、AI が書いたコードの品質をどう確かめたのですか？",
-     "4 段階で確かめました。まず AI が、変更の種類ごとに決めた確認を回してから PR を出します（テストのコードは約 17.6 万行で、本番の約 11.4 万行より多いです）。次に、Chrome DevTools Protocol で実際のブラウザや Android 実機を操作するスクリプトが、画面の流れ・配色・お金の計算・オフラインでの動きを確かめます。CI では型・ビルド・テストを回し、Codex のレビューが終わって指摘が残っていないと main に取り込めないようにしました。最後に人が Pixel と Xperia の実機で遊んで確かめ、見つかった不具合は決まりと、同じ失敗に気づけるテストに書き足しました。"),
-    ("MBA-GAME の進め方を、自社の業務に取り入れることはできますか？",
-     "できます。ポイントは「AI の出力を確かめる基準を先に作る」「人の仕事を、決めることと確かめることに寄せる」「失敗を手順とテストに変えていく」の 3 つで、ソフトウェア開発に限らず、ふだんの業務にも当てはめられます。"),
-]
-DISASTER_FAQ = [
-    ("Japan Disaster Alert は、公式の防災アプリですか？",
-     "いいえ、公式の防災サービスではありません。気象庁などが出した情報を中継する、つじラボが開発したアプリです。災害のときは、気象庁とお住まい・滞在先の市町村の発表に従ってください。"),
-    ("Japan Disaster Alert は、何語に対応していますか？",
-     "16 言語に対応しています。日本語・やさしい日本語・英語・中国語（簡体字と繁体字）・韓国語・ベトナム語・タイ語・インドネシア語・マレー語・フィリピン語・ネパール語・フランス語・ドイツ語・イタリア語・スペイン語です。母語話者や防災の専門家による訳の確認は、まだ済んでいません。"),
-    ("Japan Disaster Alert で、避難指示や避難所が開いているかは分かりますか？",
-     "いいえ、分かりません。近くの避難場所の位置は国土地理院のデータから探せますが、避難指示と、避難所が開いているかどうかは扱っていません。市町村の公式の案内で確かめてください。"),
-    ("Japan Disaster Alert は、情報を取れないときにどう表示しますか？",
-     "「警報なし」とは出さず、「確認できません」と表示します。津波の情報を確認できないときは、海の近くで強い揺れを感じたら高い所へ逃げるよう伝え、気象庁の公式ページへのリンクを出します。"),
-    ("Japan Disaster Alert を使うと、現在地はサーバーに送られますか？",
-     "避難所を探すときに、約 1 km の粗さに丸めた現在地だけを送ります。正確な現在地からの距離と並び順は、端末の中で計算します。2026 年 11 月 29 日の公開直後は正確な位置を送る作りでしたが、同じ日のうちに直し、その間に避難所の検索が使われていないことを記録で確かめました。"),
-]
-TOP_FAQ = [
-    ("つじラボとは、どんな事業ですか？",
-     "つじラボ（Tsuji Lab）は、AI エージェントとの協働を仕組みにしてアプリや業務ツールを速く作り、事業会社で培ってきた BPR（業務プロセスの見直し）の経験と AI の知見を合わせて、業務の見直しと生産性の向上に取り組んでいます。理念は「発想を技術でカタチにし、幸福を再生産する。」です。"),
-    ("つじラボは、どんなことに取り組んでいますか？",
-     "大きく 3 つです。1 つ目は、複数の AI エージェントに書く・確かめる・見直す・記録するを分担してもらい、人は決めることと確かめることに集中するやり方で、アプリや業務ツールを品質を保ったまま速く作ることです。2 つ目は、事業会社で培ってきた BPR の経験と AI の知見を合わせて、どの業務に AI を使い、何を人が決め、AI の出力をどう確かめるかから、業務の流れを組み直すことです。3 つ目は、人と AI の役割分担、確かめる基準、決めたことや失敗の記録を仕組みにして、生産性を上げ続けられるようにすることです。"),
-    ("つじラボには、どんな実績がありますか？",
-     "代表的な実績は、経営学習ゲーム MBA-GAME です。辻大夢が 3 つの AI（Claude Code・Codex・Gemini）と組んで、約 3〜4 か月で本番コードを約 3 万行から約 11.4 万行に増やし、PR 1,196 本をマージしました。非公開の開発記録から集計した数字と、その測り方をレポートで公開しています。"),
-    ("連絡はどうすればいいですか？",
-     "メール（support@tsujilab.ai）か、辻大夢の LinkedIn からご連絡ください。"),
-]
 
 def faq_html(items):
     return "\n".join(f'<details><summary>{html.escape(q)}</summary>\n<p>{html.escape(a)}</p></details>' for q, a in items)
@@ -156,10 +113,29 @@ BEACON = ("<!-- Cloudflare Web Analytics -->"
           "<!-- End Cloudflare Web Analytics -->")
 
 # ---- 組み立て ----
-def render(src, faq, extra):
-    t = (HERE / src).read_text(encoding="utf-8")
-    t = t.replace("{{FAQ_HTML}}", faq_html(faq)).replace("{{FAQ_LD}}", faq_ld(faq))
-    for k, v in extra.items(): t = t.replace(k, v)
+TOP_UPDATED = "2026-12-31"  # トップの文だけを直した日。レポートの更新日のほうが新しければ、そちらを使う
+SITE = "https://tsujilab.ai/"
+
+def beside(src, ext):
+    """ページの元と同じ場所にある、同じ名前の添えファイル。無ければ None"""
+    p = src.with_name(src.name.replace(".src.html", ext))
+    return p.read_text(encoding="utf-8") if p.exists() else None
+
+def meta(src, name):
+    m = re.search(rf'<meta property="article:{name}" content="(\d{{4}}-\d\d-\d\d)">', src.read_text(encoding="utf-8"))
+    assert m, f"{src}: article:{name} の日付が無い"
+    return m[1]
+
+def noindex(src):
+    """検索に載せないページか。日付と FAQ が無くてよく、サイトマップにも載せない（AGENTS.md の 9）"""
+    return '<meta name="robots" content="noindex">' in src.read_text(encoding="utf-8")
+
+def render(src, extra):
+    t = src.read_text(encoding="utf-8")
+    faq = beside(src, ".faq.json") or (noindex(src) and "[]")
+    assert faq, f"{src}: FAQ（.faq.json）が無い"
+    faq = [(x["q"], x["a"]) for x in json.loads(faq)]
+    for k, v in {"{{FAQ_HTML}}": faq_html(faq), "{{FAQ_LD}}": faq_ld(faq), **extra}.items(): t = t.replace(k, v)
     assert "{{" not in t, f"{src}: 差し込み漏れ"
     for block in t.split('<script type="application/ld+json">')[1:]:
         json.loads(block.split("</script>")[0])  # JSON-LD が壊れていたらここで止まる
@@ -167,23 +143,40 @@ def render(src, faq, extra):
     assert t.count("</body>") == 1, f"{src}: </body> がちょうど 1 つでない"
     return t.replace("</body>", BEACON + "\n</body>")
 
-# ページの一覧。レポートを足すときはここに 1 行足す（あわせて sitemap.xml・llms.txt・トップの「実績とレポート」にも）
-PAGES = [
-    ("top.src.html", "index.html", TOP_FAQ, {}),
-    ("reports/mba-game-ai-codev.src.html", "reports/mba-game-ai-codev/index.html", REPORT_FAQ, {"{{CHART}}": chart(), "{{FLOW}}": flow()}),
-    ("reports/japan-disaster-alert.src.html", "reports/japan-disaster-alert/index.html", DISASTER_FAQ, {}),
-    ("gogai.src.html", "gogai/index.html", [], {}),  # 空想新聞。元は別のリポが書き出す（AGENTS.md の 9）
-]
+def build(root):
+    """公開するファイルの {相対パス: 中身} を返す（まだ書かない）"""
+    top = root / "top.src.html"
+    # 古い順に並べる（同じ日なら名前の順）
+    found = sorted(p for p in root.rglob("*.src.html") if p != top)
+    indexed = sorted((p for p in found if not noindex(p)), key=lambda p: (meta(p, "published_time"), p.name))
+    pages = indexed + [p for p in found if noindex(p)]
+    reports = [p for p in indexed if p.parent.name == "reports"]
+    for p in reports:
+        for ext in (".card.html", ".llms.md"):
+            assert beside(p, ext), f"{p}: {ext} が無い（トップと llms.txt に載らない）"
+    cards, links = ("".join(beside(p, ext) for p in reports) for ext in (".card.html", ".llms.md"))
+    url = {p: (p.parent.relative_to(root) / p.name.removesuffix(".src.html")).as_posix() + "/" for p in pages}
+    # 写して作ったページで、元のページの URL を直し忘れたらここで止まる
+    for p in pages:
+        t = p.read_text(encoding="utf-8")
+        for need in (f'<link rel="canonical" href="{SITE}{url[p]}">', f'<meta property="og:url" content="{SITE}{url[p]}">', f'<meta property="og:image" content="{SITE}{url[p]}'):
+            assert need in t, f"{p}: 自分の URL になっていない（{need}）"
+    for p in reports:
+        for ext in (".card.html", ".llms.md"):
+            other = set(re.findall(r"/reports/([\w-]+)/", beside(p, ext))) - {p.name.removesuffix(".src.html")}
+            assert not other and f"/{url[p]}" in beside(p, ext), f"{p}: {ext} のリンクが自分のページでない {other or ''}"
+    dates = [("", max([TOP_UPDATED] + [meta(p, "modified_time") for p in reports]))] + [(url[p], meta(p, "modified_time")) for p in indexed]
+    files = {"index.html": render(top, {"{{REPORT_CARDS}}\n": cards})}
+    for p in pages: files[url[p] + "index.html"] = render(p, {"{{CHART}}": chart(), "{{FLOW}}": flow()})
+    files["llms.txt"] = (root / "llms.src.txt").read_text(encoding="utf-8").replace("{{REPORT_LINKS}}\n", links)
+    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                            + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in dates) + "</urlset>\n")
+    return files
 
-for src, dest, faq, extra in PAGES:
-    path = out / dest
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render(src, faq, extra), encoding="utf-8", newline="\n")
-    print("built", path)
-
-# 入れ漏れの確認: 書き出し先の HTML（src/ と .git/ を除く）がすべて計測タグを持つこと。
-# PAGES を通さずに手で置いたページがあると、ここで止まる。
-missing = [str(p.relative_to(out)) for p in out.rglob("*.html")
-           if not {"src", ".git"} & set(p.relative_to(out).parts)
-           and BEACON not in p.read_text(encoding="utf-8")]
-assert not missing, f"計測タグが無いページ: {missing}（PAGES に足して build.py で作る）"
+if __name__ == "__main__":
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent
+    for dest, text in build(HERE).items():
+        path = out / dest
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print("built", path)
