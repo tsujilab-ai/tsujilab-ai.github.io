@@ -207,3 +207,63 @@ h2::before { content: ""; display: block; width: 40px; height: 6px; border-radiu
   .site-header nav a { margin-left: 10px; font-size: 13px; }
   .site-header nav a[href="#english"] { display: none; }
 }
+
+/* ===== 空想新聞（/gogai/）=====
+   紙面は明暗どちらのテーマでも同じ紙の色にする（地と文字は必ず組で使う）。
+   書体は紙面に出る字だけを抜き出した Noto Serif JP（assets/fonts/）。無い字は端末の明朝で出る。 */
+:root { --paper: #f6f0e2; --paper-ink: #1d1a16; --paper-muted: #5b5344; --paper-line: #b9ad97; --paper-red: #8f1d14; --on-paper-red: #ffffff; --paper-link: #7a2a12; }
+@font-face { font-family: "Gogai Serif"; font-weight: 400; font-display: swap; src: url("/assets/fonts/gogai-serif-400.woff2") format("woff2"); }
+@font-face { font-family: "Gogai Serif"; font-weight: 900; font-display: swap; src: url("/assets/fonts/gogai-serif-900.woff2") format("woff2"); }
+.gogai-index { list-style: none; padding: 0; margin: 16px 0 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gogai-index li { margin: 0; }
+.gogai-index a { display: block; height: 100%; padding-bottom: 12px; overflow: hidden; border-radius: var(--radius); background: var(--panel); color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.5; box-shadow: 0 2px 10px rgba(16, 24, 40, .08); }
+.gogai-index a:hover { outline: 2px solid var(--brand); }
+.gogai-index img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 8px; }
+.gogai-index span { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--brand-ink); font-size: 13px; padding: 0 12px; }
+.gogai-index small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.gogai-index b { display: block; padding: 0 12px; }
+@media (max-width: 700px) { .gogai-index { grid-template-columns: repeat(2, 1fr); gap: 10px; } .gogai-index a { font-size: 14px; } }
+
+.gogai { margin: 0 0 40px; scroll-margin-top: 12px; border-radius: 6px; overflow: hidden; background: var(--paper); color: var(--paper-ink); box-shadow: 0 2px 14px rgba(16, 24, 40, .18); }
+.gogai-notice { margin: 0; padding: 7px 14px; background: var(--paper-red); color: var(--on-paper-red); font-size: 13px; font-weight: 700; line-height: 1.6; text-align: center; }
+.gogai-notice span { display: inline-block; margin-left: 1em; }
+.gogai-paper { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 14px 28px 20px; font-family: "Gogai Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+.gogai-mast { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 16px; padding-bottom: 4px; border-bottom: 3px double var(--paper-ink); }
+.gogai-mast b { font-size: 26px; font-weight: 900; letter-spacing: .2em; }
+.gogai-mast span { font-size: 13px; }
+.gogai-head { grid-column: 2; grid-row: 2; display: flex; flex-direction: row-reverse; gap: 14px; height: 390px; }
+.gogai-mark { writing-mode: vertical-rl; align-self: flex-start; margin: 0; padding: 12px 5px; background: var(--paper-ink); color: var(--paper); font-weight: 900; font-size: 34px; line-height: 1.2; letter-spacing: .15em; }
+.gogai h3 { writing-mode: vertical-rl; margin: 0; font-weight: 900; font-size: min(36px, calc(380px / var(--n, 12))); line-height: 1.4; }
+.gogai h3 span { display: block; white-space: nowrap; }
+.gogai figure { grid-column: 1; grid-row: 2; margin: 0; }
+.gogai figure img { display: block; width: 100%; }
+.gogai figcaption { margin-top: 6px; color: var(--paper-muted); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 13px; line-height: 1.6; }
+.gogai-ai { display: block; color: var(--paper-red); }
+.gogai-body { grid-column: 1 / -1; margin-top: 8px; }
+.gogai-body p { margin: 10px 0 0; font-size: 16px; line-height: 1.85; }
+.gogai a { color: var(--paper-link); }
+.gogai-fact { margin: 0 28px 12px; padding: 12px 16px; border: 1px solid var(--paper-line); background: #ffffff; font-size: 14px; line-height: 1.7; }
+.gogai-fact p { margin: 0 0 4px; }
+.gogai-fact .note { color: var(--paper-muted); font-size: 13px; }
+.gogai-fact span.note { display: block; }
+.gogai-label { color: var(--paper-red); font-weight: 700; }
+.gogai-back { margin: 0 28px 12px; text-align: right; font-size: 14px; }
+.gogai-back a, .gogai-fact .note a { display: inline-block; padding: 8px 0; }
+.gogai-future .gogai-head { grid-column: 1 / -1; display: block; height: auto; margin-bottom: 12px; }
+.gogai-future h3 { writing-mode: horizontal-tb; font-size: 30px; line-height: 1.35; word-break: auto-phrase; }
+.gogai-sub { margin: 6px 0 0; padding-left: 10px; border-left: 4px solid var(--paper-red); font-weight: 900; line-height: 1.5; }
+.gogai-future figure { grid-column: 1 / -1; grid-row: auto; }
+@media (max-width: 700px) {
+  .gogai-paper { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 16px; }
+  .gogai-head { grid-column: 1; grid-row: 2; height: 262px; margin-bottom: 14px; }
+  .gogai figure { grid-row: 3; }
+  .gogai-mark { font-size: 32px; }
+  .gogai h3 { font-size: min(30px, calc(256px / var(--n, 12))); }
+  .gogai-future h3 { font-size: 25px; }
+  .gogai-future .gogai-head, .gogai-future figure { grid-row: auto; }
+  .gogai-fact, .gogai-back { margin-left: 16px; margin-right: 16px; }
+}
+/* トップの空想新聞の紹介（横長の画像） */
+.feature-wide { grid-template-columns: 260px 1fr; }
+.feature-wide img { width: 260px; }
+@media (max-width: 620px) { .feature-wide { grid-template-columns: 1fr; } .feature-wide img { width: 100%; } }

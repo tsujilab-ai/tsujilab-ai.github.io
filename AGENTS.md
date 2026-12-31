@@ -146,3 +146,13 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 ```
 
 アイコンは `favicon.html` を 48×48、`apple-touch-icon.html` を 180×180 で撮り、リポのルートに置きます。
+
+## 9. 空想新聞（`/gogai/`）
+
+生成AI と作った創作の読み物です。レポートではないので、4 の決まりのうち FAQ と JSON-LD は付けず、検索に載せません（`noindex`。`sitemap.xml` と `llms.txt` にも足しません）。創作が事実として引用されるのを防ぐためです。
+
+- 元の `src/gogai.src.html` は、記事を管理する別のリポが書き出します。ここでは直接直しません
+- **創作であることと、生成AI で作ったことの表示を外さない**。ページの冒頭、記事ごとの先頭、生成した画像の中と説明、OG 画像の 4 か所に入れます
+- 画像は `gogai/img/<id>.jpg`（1200×800）と `<id>-s.jpg`（480×320）。OG 画像の元は `src/images/og-gogai.html`
+- 書体 `assets/fonts/gogai-serif-*.woff2` は、紙面に出る字だけを Noto Serif JP（SIL OFL 1.1、`assets/fonts/OFL.txt`）から抜き出したものです。記事の字が増えたら作り直します（無い字は端末の明朝で出ます）
+- 紙面の色は `--paper`・`--paper-ink` などのトークンを組で使い、明暗どちらのテーマでも同じ紙の色にします
