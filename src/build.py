@@ -172,6 +172,7 @@ PAGES = [
     ("top.src.html", "index.html", TOP_FAQ, {}),
     ("reports/mba-game-ai-codev.src.html", "reports/mba-game-ai-codev/index.html", REPORT_FAQ, {"{{CHART}}": chart(), "{{FLOW}}": flow()}),
     ("reports/japan-disaster-alert.src.html", "reports/japan-disaster-alert/index.html", DISASTER_FAQ, {}),
+    ("gogai.src.html", "gogai/index.html", [], {}),  # 空想新聞。元は別のリポが書き出す（AGENTS.md の 9）
 ]
 
 for src, dest, faq, extra in PAGES:
