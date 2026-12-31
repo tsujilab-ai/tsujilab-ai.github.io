@@ -113,7 +113,7 @@ BEACON = ("<!-- Cloudflare Web Analytics -->"
           "<!-- End Cloudflare Web Analytics -->")
 
 # ---- 組み立て ----
-TOP_UPDATED = "2026-12-29"  # トップの文だけを直した日。レポートの更新日のほうが新しければ、そちらを使う
+TOP_UPDATED = "2026-12-31"  # トップの文だけを直した日。レポートの更新日のほうが新しければ、そちらを使う
 SITE = "https://tsujilab.ai/"
 
 def beside(src, ext):
@@ -126,9 +126,13 @@ def meta(src, name):
     assert m, f"{src}: article:{name} の日付が無い"
     return m[1]
 
+def noindex(src):
+    """検索に載せないページか。日付と FAQ が無くてよく、サイトマップにも載せない（AGENTS.md の 9）"""
+    return '<meta name="robots" content="noindex">' in src.read_text(encoding="utf-8")
+
 def render(src, extra):
     t = src.read_text(encoding="utf-8")
-    faq = beside(src, ".faq.json")
+    faq = beside(src, ".faq.json") or (noindex(src) and "[]")
     assert faq, f"{src}: FAQ（.faq.json）が無い"
     faq = [(x["q"], x["a"]) for x in json.loads(faq)]
     for k, v in {"{{FAQ_HTML}}": faq_html(faq), "{{FAQ_LD}}": faq_ld(faq), **extra}.items(): t = t.replace(k, v)
@@ -143,8 +147,10 @@ def build(root):
     """公開するファイルの {相対パス: 中身} を返す（まだ書かない）"""
     top = root / "top.src.html"
     # 古い順に並べる（同じ日なら名前の順）
-    pages = sorted((p for p in root.rglob("*.src.html") if p != top), key=lambda p: (meta(p, "published_time"), p.name))
-    reports = [p for p in pages if p.parent.name == "reports"]
+    found = sorted(p for p in root.rglob("*.src.html") if p != top)
+    indexed = sorted((p for p in found if not noindex(p)), key=lambda p: (meta(p, "published_time"), p.name))
+    pages = indexed + [p for p in found if noindex(p)]
+    reports = [p for p in indexed if p.parent.name == "reports"]
     for p in reports:
         for ext in (".card.html", ".llms.md"):
             assert beside(p, ext), f"{p}: {ext} が無い（トップと llms.txt に載らない）"
@@ -159,7 +165,7 @@ def build(root):
         for ext in (".card.html", ".llms.md"):
             other = set(re.findall(r"/reports/([\w-]+)/", beside(p, ext))) - {p.name.removesuffix(".src.html")}
             assert not other and f"/{url[p]}" in beside(p, ext), f"{p}: {ext} のリンクが自分のページでない {other or ''}"
-    dates = [("", max([TOP_UPDATED] + [meta(p, "modified_time") for p in reports]))] + [(url[p], meta(p, "modified_time")) for p in pages]
+    dates = [("", max([TOP_UPDATED] + [meta(p, "modified_time") for p in reports]))] + [(url[p], meta(p, "modified_time")) for p in indexed]
     files = {"index.html": render(top, {"{{REPORT_CARDS}}\n": cards})}
     for p in pages: files[url[p] + "index.html"] = render(p, {"{{CHART}}": chart(), "{{FLOW}}": flow()})
     files["llms.txt"] = (root / "llms.src.txt").read_text(encoding="utf-8").replace("{{REPORT_LINKS}}\n", links)

@@ -23,6 +23,7 @@ def check(root, files):
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             bad.append(f"{name}: 元と合わない（python src/build.py で作り直す）")
         for why, rx in BANNED.items():
+            if why == "使わない言い方" and name.startswith("gogai/"): continue  # 当時の新聞の口調で書いた創作（AGENTS.md の 9）
             bad += [f"{name}: {why}「{m[0]}」" for m in re.finditer(rx, text)]
     for p in root.rglob("*.html"):
         rel = p.relative_to(root)

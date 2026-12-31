@@ -80,6 +80,18 @@ class Site(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assertIn("<loc>https://tsujilab.ai/about/</loc>", (self.root / "sitemap.xml").read_text(encoding="utf-8"))
 
+    def test_検索に載せないページは作るが一覧に載せない(self):
+        files = build.build(self.src)
+        self.assertIn("gogai/index.html", files)
+        for name in ("sitemap.xml", "llms.txt"): self.assertNotIn("/gogai/", files[name], name)
+        # 新聞の口調は見逃すが、公開してはいけない物は見つける
+        self.assertEqual(self.problems(), [])
+        self.edit("gogai.src.html", "</body>", "<p>someone@example.com</p></body>")
+        self.assertTrue(any(b.startswith("gogai/index.html: 窓口ではないメール") for b in self.problems()))
+        # noindex が外れたら、日付も FAQ も無いので止まる（気づかないまま検索に載せない）
+        self.edit("gogai.src.html", '<meta name="robots" content="noindex">', "")
+        with self.assertRaises(AssertionError): build.build(self.src)
+
     def test_添えファイルを忘れたら止まる(self):
         for ext in (".faq.json", ".card.html", ".llms.md"):
             with self.subTest(ext):
