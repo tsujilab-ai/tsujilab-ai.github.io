@@ -156,3 +156,12 @@ https://tsujilab.ai/ のページを足す・直すときの決まりの正本�
 - 画像は `gogai/img/<id>.jpg`（1200×800）と `<id>-s.jpg`（480×320）。OG 画像の元は `src/images/og-gogai.html`
 - 書体 `assets/fonts/gogai-serif-*.woff2` は、紙面に出る字だけを Noto Serif JP（SIL OFL 1.1、`assets/fonts/OFL.txt`）から抜き出したものです。記事の字が増えたら作り直します（無い字は端末の明朝で出ます）
 - 紙面の色は `--paper`・`--paper-ink` などのトークンを組で使い、明暗どちらのテーマでも同じ紙の色にします
+
+## 10. ゲームの規約とポリシー（`/mba-game/terms/`・`/mba-game/privacy/`）
+
+ゲーム「MBA GAME」の文書で、このサイト自体の規約ではありません。ストアとゲームの画面から開かれます。
+
+- **URL は変えない**。英語は同じページの `#english` です
+- 文面の正本はゲームの側の文書です。`src/mba-game/*.md` に**そのまま**置き、ここでは直しません。直したい所はゲームの側へ知らせます
+- 文面が変わったら `.md` を差し替えて `python src/build.py` を動かします。出力の文面が元と 1 字でも違うと、ビルドが止めます
+- 2 の文体と 4 の決まり（FAQ・JSON-LD など）は当てはめません。当面は `noindex` とし、`sitemap.xml` と `llms.txt` にも足しません

@@ -267,3 +267,13 @@ h2::before { content: ""; display: block; width: 40px; height: 6px; border-radiu
 .feature-wide { grid-template-columns: 260px 1fr; }
 .feature-wide img { width: 260px; }
 @media (max-width: 620px) { .feature-wide { grid-template-columns: 1fr; } .feature-wide img { width: 100%; } }
+
+/* ===== ゲームの規約とポリシー（/mba-game/）===== */
+.legal-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
+.legal-links a { color: var(--on-hero); display: inline-flex; align-items: center; min-height: 44px; }
+.legal-links span { margin-left: .3em; }
+.legal { padding-top: 20px; }
+.legal h2 { font-size: 1.25rem; margin-top: 44px; }
+.legal .en li { margin: 12px 0; }
+.legal a, .legal code { overflow-wrap: anywhere; }
+.legal-about { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
