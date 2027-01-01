@@ -1,8 +1,8 @@
 # 利用規約 — MBA GAME
 
-最終更新日: 2026-12-30
+最終更新日: 2027-01-01
 
-「MBA GAME」（以下「本アプリ」）は、個人開発者（以下「開発者」）が提供する、会社経営を題材にした学習向けシミュレーションゲームです。本アプリを利用した時点で、この規約に同意したものとします。
+「MBA GAME」（以下「本アプリ」）は、個人開発者（以下「開発者」）が提供する、経営シミュレーションゲームです。本アプリを利用した時点で、この規約に同意したものとします。
 
 ## 1. 非公式のアプリであること
 
@@ -56,9 +56,9 @@
 
 ### Terms of Use — MBA GAME
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
-"MBA GAME" (the "App") is a learning-oriented business simulation game provided by an individual developer. By using the App you agree to these terms.
+"MBA GAME" (the "App") is a business simulation game provided by an individual developer. By using the App you agree to these terms.
 
 1. **Unofficial app.** The App is an unofficial app made by an individual. It is not affiliated with, approved by or endorsed by the Japan Small and Medium Enterprise Management Consultants Association, any certification or examination body, or any other organization. In-game scores, titles and ratings are not a certification of any qualification or skill.
 2. **Accuracy.** Explanations of management theory, accounting and qualifications are learning aids. Their accuracy and currency are not guaranteed. Check the latest official information from each organization before making decisions for an exam or for real business. Numbers of examinees and pass rates are based on figures published by each organization, shown with their year where known.
