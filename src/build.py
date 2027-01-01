@@ -155,11 +155,58 @@ BEACON = ("<!-- Cloudflare Web Analytics -->"
           f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>"
           "<!-- End Cloudflare Web Analytics -->")
 
+# ---- MBA GAME の規約とポリシー（/mba-game/） ----
+# 文面の正本はゲームの側の文書で、src/mba-game/*.md にそのまま置く。ここでは見た目だけを付ける（AGENTS.md の 10）。
+DOC_LINKS = [("support@tsujilab.ai", "mailto:support@tsujilab.ai"),
+             ("「プライバシーポリシー」", "/mba-game/privacy/"), ("separate Privacy Policy", "/mba-game/privacy/#english")]
+
+def doc_inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    for text, href in DOC_LINKS: s = s.replace(text, f'<a href="{href}">{text}</a>')
+    return s
+
+def doc_blocks(lines):
+    """見出し・箇条書き・番号つき・段落だけを HTML にする"""
+    res, open_list = [], None
+    for line in lines:
+        if not line.strip(): continue
+        m = re.match(r"(#{2,3}) (.+)|(-) (.+)|(\d+)\. (.+)", line)
+        kind = "ul" if m and m[3] else "ol" if m and m[5] and not m[1] else None
+        if kind != open_list:
+            if open_list: res.append(f"</{open_list}>")
+            if kind: res.append(f"<{kind}>")
+            open_list = kind
+        if kind: res.append(f"<li>{doc_inline(m[4])}</li>" if m[3] else f'<li value="{m[5]}">{doc_inline(m[6])}</li>')
+        elif m: res.append(f"<h{len(m[1])}>{doc_inline(m[2])}</h{len(m[1])}>")
+        else: res.append(f"<p>{doc_inline(line)}</p>")
+    if open_list: res.append(f"</{open_list}>")
+    return "\n".join(res)
+
+def legal_doc(name):
+    lines = (HERE / name).read_text(encoding="utf-8").splitlines()
+    cut = lines.index("---")  # 前が日本語、後ろが英語
+    head = [x for x in lines[:cut] if x.strip()][:2]
+    assert head[0].startswith("# ") and head[1].startswith("最終更新日"), f"{name}: 先頭は題名と最終更新日にする"
+    ja, en = lines[lines.index(head[1]) + 1:cut], lines[cut + 1:]
+    parts = {"{{DOC_TITLE}}": doc_inline(head[0][2:]), "{{DOC_UPDATED}}": doc_inline(head[1]),
+             "{{DOC_JA}}": doc_blocks(ja), "{{DOC_EN}}": doc_blocks(en)}
+    # 文面が 1 字も変わっていないこと。元から印だけを除いた文と、HTML からタグを除いた文を比べる。
+    # 表やリンクなど、ここで扱わない書き方が文書に増えたときも、ここで止まる。
+    want = [re.sub(r"^(#+ |- |\d+\. )|\*\*|`", "", x).strip() for x in lines if x.strip() and x != "---"]
+    got = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for p in parts.values() for x in p.split("\n")]
+    assert want == [x for x in got if x], f"{name}: HTML の文面が元の文書と違う"
+    assert not re.search(r"^[ \t]*(\||>|\d+\)|[*+] |[ \t]+- )|\]\(", "\n".join(lines), re.M), f"{name}: 扱えない書き方がある"
+    return parts
+
 # ---- 組み立て ----
 def render(src, faq, extra):
     t = (HERE / src).read_text(encoding="utf-8")
     t = t.replace("{{FAQ_HTML}}", faq_html(faq)).replace("{{FAQ_LD}}", faq_ld(faq))
-    for k, v in extra.items(): t = t.replace(k, v)
+    for k, v in extra.items():
+        assert t.count(k) == 1, f"{src}: 差し込み口 {k} がちょうど 1 つでない"
+        t = t.replace(k, v)
     assert "{{" not in t, f"{src}: 差し込み漏れ"
     for block in t.split('<script type="application/ld+json">')[1:]:
         json.loads(block.split("</script>")[0])  # JSON-LD が壊れていたらここで止まる
@@ -173,6 +220,8 @@ PAGES = [
     ("reports/mba-game-ai-codev.src.html", "reports/mba-game-ai-codev/index.html", REPORT_FAQ, {"{{CHART}}": chart(), "{{FLOW}}": flow()}),
     ("reports/japan-disaster-alert.src.html", "reports/japan-disaster-alert/index.html", DISASTER_FAQ, {}),
     ("gogai.src.html", "gogai/index.html", [], {}),  # 空想新聞。元は別のリポが書き出す（AGENTS.md の 9）
+    ("mba-game/terms.src.html", "mba-game/terms/index.html", [], legal_doc("mba-game/terms.md")),
+    ("mba-game/privacy.src.html", "mba-game/privacy/index.html", [], legal_doc("mba-game/privacy.md")),
 ]
 
 for src, dest, faq, extra in PAGES:
