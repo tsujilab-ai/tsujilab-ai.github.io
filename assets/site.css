@@ -263,6 +263,16 @@ h2::before { content: ""; display: block; width: 40px; height: 6px; border-radiu
   .gogai-future .gogai-head, .gogai-future figure { grid-row: auto; }
   .gogai-fact, .gogai-back { margin-left: 16px; margin-right: 16px; }
 }
+/* トップの YouTube チャンネルの紹介（カード全体がリンク） */
+.channel { display: flex; align-items: center; gap: 16px 20px; padding: 18px 20px; border: 2px solid var(--brand); border-radius: var(--radius); background: var(--brand-soft); color: var(--text); text-decoration: none; }
+.channel-icon img { display: block; width: 72px; height: 72px; border-radius: 50%; background: #fff; }
+.channel-text { flex: 1; min-width: 0; }
+.channel-text strong { display: block; font-size: 1.15rem; line-height: 1.5; }
+.channel-text span { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.channel .btn { gap: 8px; margin: 0; white-space: nowrap; }
+.channel:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .channel { flex-wrap: wrap; } .channel-icon img { width: 56px; height: 56px; } .channel .btn { width: 100%; justify-content: center; } }
+
 /* トップの空想新聞の紹介（横長の画像） */
 .feature-wide { grid-template-columns: 260px 1fr; }
 .feature-wide img { width: 260px; }
@@ -277,3 +287,6 @@ h2::before { content: ""; display: block; width: 40px; height: 6px; border-radiu
 .legal .en li { margin: 12px 0; }
 .legal a, .legal code { overflow-wrap: anywhere; }
 .legal-about { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+/* 狭い画面で、メニューが 2 行に折り返さないようにする */
+@media (max-width: 420px) { .site-header nav { white-space: nowrap; } .site-header nav a { margin-left: 8px; font-size: 13px; } }

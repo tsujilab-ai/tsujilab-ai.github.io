@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta name="theme-color" content="#e86f22">
-<meta name="author" content="辻大夢（Taimu Tsuji）">
+<meta name="author" content="つじラボ（Tsuji Lab）">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="つじラボ / Tsuji Lab">
 <meta property="og:title" content="1 人と AI で 3〜4 か月：MBA-GAME の開発実績を数字で見る">
@@ -36,7 +36,7 @@
       "logo": "https://tsujilab.ai/assets/brand/logo-square-white.png",
       "email": "support@tsujilab.ai",
       "founder": { "@id": "https://tsujilab.ai/#taimu" },
-      "sameAs": ["https://github.com/tsujilab-ai"]
+      "sameAs": ["https://github.com/tsujilab-ai", "https://www.youtube.com/@tsujilab-ai"]
     },
     {
       "@type": "Person",
@@ -57,7 +57,7 @@
       "isPartOf": { "@id": "https://tsujilab.ai/#site" },
       "inLanguage": ["ja", "en"],
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2027-01-02",
       "temporalCoverage": "2026-09-01/2026-12-19",
       "image": "https://tsujilab.ai/reports/mba-game-ai-codev/og.png",
       "author": { "@id": "https://tsujilab.ai/#taimu" },
@@ -86,13 +86,13 @@
 <div class="hero"><div class="wrap">
 <span class="kicker">REPORT · 2026-12-19</span>
 <h1>1 人と AI で 3〜4 か月：経営学習ゲーム MBA-GAME の開発実績を数字で見る</h1>
-<p class="meta">著者：辻大夢（Taimu Tsuji）· つじラボ · 公開 2026-12-19 · <a href="#english">English summary</a></p>
+<p class="meta">つじラボ · 公開 2026-12-19 · 数字の追記 2027-01-02 · <a href="#english">English summary</a></p>
 <section class="summary" aria-labelledby="summary-h">
 <h2 id="summary-h">要約</h2>
 <ul>
-<li>つじラボの辻大夢は、3 つの AI（Claude Code・Codex・Gemini）と組んで、2026 年 9 月から 12 月までの約 3〜4 か月で、スマホで遊べる経営学習ゲーム「MBA-GAME」の本番コードを<strong>約 3 万行から約 11.4 万行</strong>まで増やしました。</li>
+<li>つじラボでは、個人が 3 つの AI（Claude Code・Codex・Gemini）と組んで、2026 年 9 月から 12 月までの約 3〜4 か月で、スマホで遊べる経営学習ゲーム「MBA-GAME」の本番コードを<strong>約 3 万行から約 11.4 万行</strong>まで増やしました。</li>
 <li>その間にマージした PR（変更を 1 つずつ取り込む単位）は <strong>1,196 本</strong>で、1 日あたり約 11 本です。テストの記述は約 1,100 件から <strong>11,310 件</strong>に、確認用のスクリプトは 11 本から 204 本に、文書は約 13 万字から約 117 万字に増え、通信対戦と Android アプリも加わりました。</li>
-<li>開発に関わった人間は辻 1 人です。人は「何を作るか決める」「実際に遊んで確かめる」ことに集中し、コードを書く・確かめる・見直す・記録するのは AI に任せました。人がかけた時間は記録していないので、2 通りの方法で見積もると<strong>約 140 時間と約 440 時間</strong>です。</li>
+<li>開発に関わった人間は 1 人です。人は「何を作るか決める」「実際に遊んで確かめる」ことに集中し、コードを書く・確かめる・見直す・記録するのは AI に任せました。人がかけた時間は記録していないので、2 通りの方法で見積もると<strong>約 140 時間と約 440 時間</strong>です。</li>
 </ul>
 </section>
 <div class="kpis">
@@ -145,6 +145,17 @@
 <li>2 人で遊べる通信対戦と、そのためのサーバーも一から作りました（関わる変更 51 件）。</li>
 <li>仕様や決めたことの記録、引き継ぎのメモ、製品の評価なども書きためていて、文書だけの変更が 126 件ありました。</li>
 </ul>
+<h3 id="update">その後はどうなった？（2027 年 1 月 2 日時点）</h3>
+<p class="answer">MBA-GAME の本番コードは、2027 年 1 月 2 日の時点で約 13.5 万行になり、9 月 1 日からマージした PR は 1,396 本になりました。</p>
+<p>この節の数字だけが 2027 年 1 月 2 日のもので、ほかの節は 2026 年 12 月 19 日までの記録です。数え方は同じです。</p>
+<div class="table-wrap"><table>
+<caption>2026 年 12 月 19 日と 2027 年 1 月 2 日の main の比較（行数は空行を除いています）</caption>
+<tr><th>区分</th><th class="num">12 月 19 日</th><th class="num">1 月 2 日</th><th class="num">増えた量</th></tr>
+<tr><td>本番コード（TypeScript）</td><td class="num">113,944 行</td><td class="num">135,346 行</td><td class="num">+21,402 行</td></tr>
+<tr><td>テストの記述（it・test の数）</td><td class="num">11,310 件</td><td class="num">12,804 件</td><td class="num">+1,494 件</td></tr>
+<tr><td>確認用のスクリプト（scripts/）</td><td class="num">204 本</td><td class="num">265 本</td><td class="num">+61 本</td></tr>
+<tr><td>9 月 1 日からマージした PR</td><td class="num">1,196 本</td><td class="num">1,396 本</td><td class="num">+200 本</td></tr>
+</table></div>
 <h3>なぜ「3〜4 か月」なの？</h3>
 <p>最初のコミットは 2026 年 2 月ですが、8 月までは経営ゲームの部分を少しずつ進めていた程度でした。PR とレビューの流れで本格的に作り始めたのが 9 月からで、全コミットの約 9 割（1,346 件中 1,194 件）がこの期間に入っています。PR もすべて 9 月以降です。</p>
 <figure class="chart">
@@ -255,6 +266,7 @@
 <li><strong>確認用のスクリプト</strong>：<code>scripts/</code> にあるスクリプト（テストを除く）の本数です。<strong>文書</strong>は Markdown の文字数です。</li>
 <li><strong>ブラウザを操作する確認</strong>：確認用のスクリプトのうち、Chrome DevTools Protocol を使う記述があるものを数えた目安です（204 本中 約 140 本）。</li>
 <li><strong>関わる変更の件数</strong>：コミットの件名に、実機・Android・対戦・docs などの語が入っているものを数えた目安です。</li>
+<li><strong>2027 年 1 月 2 日の数字</strong>：日本時間 1 月 2 日 8 時 55 分の main を、2026 年 12 月 19 日と同じ数え方で数えました。同じ方法で 12 月 19 日の main も数え直し、載せている本番コード・テストの記述・確認用のスクリプト・PR の数と合うことを確かめています。PR は、main のコミットの件名に付いた番号で数えました。</li>
 <li>過去問のデータは著作物なのでリポジトリに入れておらず、どの数字にも含めていません。</li>
 </ul>
 
@@ -281,9 +293,9 @@
 <section class="en" id="english" lang="en">
 <h2>English summary</h2>
 <ul class="tldr">
-<li>Taimu Tsuji (Tsuji Lab) worked with three AIs — Claude Code, Codex and Gemini — for about three to four months, from September to December 2026, and grew the production code of MBA-GAME, a mobile management-learning game, <strong>from about 30,000 to about 114,000 lines</strong> of TypeScript.</li>
+<li>At Tsuji Lab, one person worked with three AIs — Claude Code, Codex and Gemini — for about three to four months, from September to December 2026, and grew the production code of MBA-GAME, a mobile management-learning game, <strong>from about 30,000 to about 114,000 lines</strong> of TypeScript.</li>
 <li>From 1 September to 19 December 2026, <strong>1,196 pull requests (about 11 a day)</strong> were merged. Between the main branch on 30 August and on 19 December, the count of <code>it(</code>/<code>test(</code> declarations in test files rose from 1,120 to <strong>11,310</strong>, scripts in <code>scripts/</code> from 11 to 204, and documentation from about 130,000 to about 1.17 million characters; two-player online matches and an Android app were added.</li>
-<li>The only human developer was Taimu Tsuji, who set specs and priorities, designed the rules and checks the AIs follow, and play-tested on devices; the AIs wrote code and tests, ran checks, reviewed pull requests and kept records. Human time was not logged: two estimates give <strong>about 140 hours</strong> (from conversation logs) and <strong>about 440 hours</strong> (from commit timing, which also includes time when only AIs were running).</li>
+<li>The only human developer set specs and priorities, designed the rules and checks the AIs follow, and play-tested on devices; the AIs wrote code and tests, ran checks, reviewed pull requests and kept records. Human time was not logged: two estimates give <strong>about 140 hours</strong> (from conversation logs) and <strong>about 440 hours</strong> (from commit timing, which also includes time when only AIs were running).</li>
 </ul>
 <p><strong>The game.</strong> MBA-GAME combines a business simulation (found a company, hire, build products, aim for an IPO) with exam practice for Japan's SME management consultant certification. Solo play needs no connection.</p>
 <p><strong>Why three to four months.</strong> The first commit was in February, but about 90% of all commits (1,194 of 1,346) and every pull request fall between 1 September and 19 December, when work moved to a pull-request-and-review flow.</p>
@@ -292,14 +304,14 @@
 <p><strong>How it worked.</strong> Seven mechanisms made it repeatable: one shared rulebook for Claude Code and Codex, an index of checks to run per kind of change, incident-driven rules backed by tests, a decision log (D-1 to D-160), hand-off notes across sessions, division of labour with cross-review, and AI-run product evaluations.</p>
 <p><strong>Bringing it into an organisation.</strong> Build the checks before asking AI to write; move people's work towards deciding and confirming; turn every failure into a written rule and a test. The same three points apply to business processes, not only to software.</p>
 <p><strong>Why no "N× faster" figure.</strong> Classic estimation formulas were calibrated on business systems around 2000 and count lines, which AI tends to inflate, so we publish measured counts and hours instead and let readers compare with their own teams.</p>
-<p>Author: Taimu Tsuji, Founder of Tsuji Lab — <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>Published by Tsuji Lab — founder's <a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a> · <a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
 </section>
 </article>
 </main>
 
 <footer class="site-footer"><div class="wrap">
-<p class="links"><a href="/">つじラボ トップ</a><a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
-<p>© 2026 つじラボ（Tsuji Lab）· 辻大夢（Taimu Tsuji）</p>
+<p class="links"><a href="/">つじラボ トップ</a><a href="https://www.youtube.com/@tsujilab-ai">YouTube</a><a href="https://www.linkedin.com/in/taimu-tsuji-841902393/">LinkedIn</a><a href="https://github.com/tsujilab-ai">GitHub</a><a href="mailto:support@tsujilab.ai">support@tsujilab.ai</a></p>
+<p>© つじラボ（Tsuji Lab）</p>
 </div></footer>
 </body>
 </html>
